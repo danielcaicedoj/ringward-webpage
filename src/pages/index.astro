@@ -1,0 +1,18 @@
+---
+import Sola from '../plantillas/Sola.astro';
+import { IDIOMAS, TEXTOS, enlacePagina } from '../textos';
+---
+
+<Sola titulo="Ringward: First Ring" descripcion={`${TEXTOS.es.inicio.descripcion} ${TEXTOS.en.inicio.descripcion}`}>
+  <h1 class="solo-lectores">Ringward: First Ring</h1>
+  <nav class="dos" aria-label="Idioma / Language">
+    {
+      IDIOMAS.map((i) => (
+        <div lang={i}>
+          <p>{TEXTOS[i].inicio.frase}</p>
+          <a class="boton" href={enlacePagina(i, 'inicio')} hreflang={i}>{TEXTOS[i].idioma}</a>
+        </div>
+      ))
+    }
+  </nav>
+</Sola>

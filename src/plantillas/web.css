@@ -1,0 +1,64 @@
+/* Disposición de la web. Los colores, los marcos y la letra salen de src/tema/tema.css. */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; width: 100%; max-width: 64rem; margin: -4.5rem auto 0; padding: 0 1rem 3rem; position: relative; }
+main:focus { outline: none; }
+
+.saltar { position: absolute; left: 1rem; top: -6rem; z-index: 3; }
+.saltar:focus { top: .5rem; }
+
+/* cabecera */
+.cabecera { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem 1rem; background: var(--fondo-oscuro); border-bottom: 3px solid var(--oro-oscuro); }
+.menu { display: flex; list-style: none; margin: 0; padding: 0; }
+.menu a { display: block; padding: .5rem .75rem; color: var(--texto); font: 1.5rem/1.2 var(--fuente-ui); text-decoration: none; }
+.menu a:hover { color: var(--dorado); }
+.menu a[aria-current] { color: var(--dorado); box-shadow: inset 0 -3px var(--oro); }
+.idioma { flex: none; }
+.menu-movil { display: none; }
+.menu-movil summary { list-style: none; }
+.menu-movil summary::-webkit-details-marker { display: none; }
+.menu-movil summary::before { content: ""; display: inline-block; width: 18px; height: 15px; margin-right: .5rem; background: repeating-linear-gradient(currentColor 0 3px, transparent 3px 6px); }
+.menu-movil details[open] > summary { border-image-source: url("../tema/img/boton_pulsado.png"); color: #fff; }
+.desplegable { position: absolute; left: .5rem; right: .5rem; top: 100%; padding: 0 .25rem; }
+.desplegable .menu { flex-direction: column; }
+.desplegable .menu a { padding: .625rem .75rem; }
+.desplegable .menu a[aria-current] { box-shadow: inset 3px 0 var(--oro); }
+@media (max-width: 62rem) {
+  .menu-ancho { display: none; }
+  .menu-movil { display: block; }
+}
+
+/* captura del juego con el logo encima */
+.paisaje { position: relative; height: 17rem; overflow: hidden; background: #2a62d8; }
+.paisaje--alto { height: clamp(24rem, 62vh, 36rem); }
+.paisaje-foto { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.logo { position: absolute; left: 0; right: 0; top: 2.5rem; margin: 0 auto; width: max-content; line-height: 0; }
+.logo img { max-width: calc(100vw - 1rem); }
+.paisaje--alto .logo { top: clamp(2rem, 9vh, 5rem); }
+@media (max-width: 45rem) {
+  .paisaje--alto .logo img { width: 324px; }
+}
+
+/* portada */
+.presentacion { max-width: 44rem; margin: 0 auto 3rem; text-align: center; }
+.presentacion .frase { font: 2rem/1.15 var(--fuente-titulo); color: var(--dorado); text-wrap: balance; margin-bottom: .75rem; }
+.presentacion p:last-child { margin: 0; }
+.presentacion .etiqueta { margin-right: .5rem; }
+.indice { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.indice a { display: block; height: 100%; text-decoration: none; color: var(--texto); }
+.indice strong { display: block; font: 1.75rem/1.2 var(--fuente-titulo); color: var(--dorado); }
+.indice li:last-child { grid-column: 1 / -1; }
+.indice a:hover { filter: brightness(1.2); }
+
+/* secciones */
+.seccion { max-width: 44rem; margin: 0 auto; }
+.seccion h1 { margin-bottom: .25em; }
+.seccion .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin: 1.5rem 0 0; }
+
+.pie { padding: 1.25rem 1rem; border-top: 3px solid var(--linea); color: var(--gris); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .25rem 2rem; }
+.pie p { margin: 0; }
+.pie a { display: inline-block; padding: .25rem 0; }
+
+/* elegir idioma y página no encontrada */
+.sola { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: 2rem; padding: 1.5rem; text-align: center; }
+.sola .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; width: 100%; max-width: 46rem; }
+.sola h1, .sola h2 { font-size: 2rem; }

@@ -1,0 +1,95 @@
+---
+import '../tema/tema.css';
+import './web.css';
+import jersey15 from '../tema/fuentes/jersey15.woff2?url';
+import logo from '../imagenes/logo.png?url';
+import portada768 from '../imagenes/portada-768.webp?url';
+import portada1280 from '../imagenes/portada-1280.webp?url';
+import portada1920 from '../imagenes/portada-1920.webp?url';
+import Menu from '../componentes/Menu.astro';
+import { IDIOMAS, TEXTOS, enlace, enlacePagina, otroIdioma, type Idioma, type Pagina } from '../textos';
+
+interface Props {
+  idioma: Idioma;
+  pagina: Pagina;
+}
+const { idioma, pagina } = Astro.props;
+const t = TEXTOS[idioma];
+const esInicio = pagina === 'inicio';
+const titulo = esInicio ? t.inicio.titulo : `${t.seccion[pagina].titulo} · Ringward`;
+const descripcion = esInicio ? t.inicio.descripcion : t.seccion[pagina].descripcion;
+const otro = otroIdioma(idioma);
+const completa = (ruta: string) => new URL(ruta, Astro.site).href;
+const canonica = completa(enlacePagina(idioma, pagina));
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#1a1722" />
+    <link rel="canonical" href={canonica} />
+    {IDIOMAS.map((i) => <link rel="alternate" hreflang={i} href={completa(enlacePagina(i, pagina))} />)}
+    {esInicio && <link rel="alternate" hreflang="x-default" href={completa(enlace(''))} />}
+    <link rel="alternate" type="application/rss+xml" title={t.rssTitulo} href={enlace(`${idioma}/rss.xml`)} />
+    <link rel="sitemap" href={enlace('sitemap-index.xml')} />
+    <link rel="icon" type="image/png" href={enlace('icono.png')} />
+    <link rel="preload" as="font" type="font/woff2" href={jersey15} crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ringward: First Ring" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:image" content={completa(enlace('compartir.jpg'))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.altPortada} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="saltar boton" href="#contenido">{t.saltar}</a>
+    <header class="cabecera">
+      <nav class="menu-ancho" aria-label={t.menuPrincipal}><Menu idioma={idioma} actual={pagina} /></nav>
+      <nav class="menu-movil" aria-label={t.menuPrincipal}>
+        <details>
+          <summary class="boton">{t.menu}</summary>
+          <div class="desplegable ventana"><Menu idioma={idioma} actual={pagina} /></div>
+        </details>
+      </nav>
+      <a class="boton idioma" href={enlacePagina(otro, pagina)} hreflang={otro} lang={otro}>{t.otroIdioma}</a>
+    </header>
+
+    <div class:list={['paisaje', { 'paisaje--alto': esInicio }]}>
+      <img
+        class="paisaje-foto"
+        src={portada1280}
+        srcset={`${portada768} 768w, ${portada1280} 1280w, ${portada1920} 1920w`}
+        sizes="(max-width: 700px) 180vw, 100vw"
+        width="1280"
+        height="661"
+        alt={esInicio ? t.altPortada : ''}
+        fetchpriority="high"
+      />
+      {
+        esInicio ? (
+          <h1 class="logo"><img class="pixel" src={logo} width="648" height="204" alt="Ringward: First Ring" /></h1>
+        ) : (
+          <a class="logo" href={enlacePagina(idioma, 'inicio')}>
+            <img class="pixel" src={logo} width="324" height="102" alt={`Ringward: First Ring. ${t.inicio.menu}`} />
+          </a>
+        )
+      }
+    </div>
+
+    <main id="contenido" tabindex="-1"><slot /></main>
+
+    <footer class="pie">
+      <p>Ringward: First Ring · {t.inicio.estado}</p>
+      <p><a href={enlace(`${idioma}/rss.xml`)}>{t.rssTexto}</a></p>
+    </footer>
+  </body>
+</html>

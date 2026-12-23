@@ -1,0 +1,36 @@
+---
+// Página suelta en los dos idiomas a la vez: elegir idioma y página no encontrada.
+import '../tema/tema.css';
+import './web.css';
+import logo from '../imagenes/logo.png?url';
+import { enlace } from '../textos';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  indexar?: boolean;
+}
+const { titulo, descripcion, indexar = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#1a1722" />
+    {indexar ? <link rel="canonical" href={new URL(enlace(''), Astro.site).href} /> : <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href={enlace('icono.png')} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={new URL(enlace('compartir.jpg'), Astro.site).href} />
+  </head>
+  <body>
+    <main id="contenido" class="sola" style="margin: 0; max-width: none">
+      <img class="pixel" src={logo} width="324" height="102" alt="Ringward: First Ring" />
+      <slot />
+    </main>
+  </body>
+</html>

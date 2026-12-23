@@ -1,0 +1,114 @@
+// Textos de la web en los dos idiomas. La clave de cada sección es la misma; la dirección cambia con el idioma.
+
+export const IDIOMAS = ['es', 'en'] as const;
+export type Idioma = (typeof IDIOMAS)[number];
+
+export const SECCIONES = ['juego', 'novedades', 'mundo', 'lenguas', 'libro', 'guia', 'acerca'] as const;
+export type Seccion = (typeof SECCIONES)[number];
+export type Pagina = 'inicio' | Seccion;
+
+interface TextosSeccion {
+  ruta: string;
+  menu: string;
+  titulo: string;
+  resumen: string;
+  descripcion: string;
+}
+
+interface Textos {
+  idioma: string;
+  saltar: string;
+  menu: string;
+  menuPrincipal: string;
+  otroIdioma: string;
+  inicio: { menu: string; titulo: string; descripcion: string; frase: string; estado: string; estadoTexto: string; recorre: string };
+  preparacion: string;
+  preparacionTexto: string;
+  volver: string;
+  rssTexto: string;
+  rssTitulo: string;
+  altPortada: string;
+  licenciaFuente: string;
+  noEncontrada: { titulo: string; texto: string; boton: string };
+  seccion: Record<Seccion, TextosSeccion>;
+}
+
+export const TEXTOS: Record<Idioma, Textos> = {
+  es: {
+    idioma: 'Español',
+    saltar: 'Saltar al contenido',
+    menu: 'Menú',
+    menuPrincipal: 'Menú principal',
+    otroIdioma: 'English',
+    inicio: {
+      menu: 'Inicio',
+      titulo: 'Ringward: First Ring',
+      descripcion: 'Ringward: First Ring, un juego de rol de mundo abierto hecho de bloques. En desarrollo.',
+      frase: 'Un juego de rol de mundo abierto hecho de bloques, en un mundo de anillos.',
+      estado: 'En desarrollo',
+      estadoTexto: 'El juego todavía no se puede descargar.',
+      recorre: 'Qué habrá en esta web',
+    },
+    preparacion: 'En preparación',
+    preparacionTexto: 'Esta sección todavía está vacía.',
+    volver: 'Volver al inicio',
+    rssTexto: 'Seguir las novedades por RSS',
+    rssTitulo: 'Novedades de Ringward',
+    altPortada: 'Un río cruza una pradera de bloques, con árboles, casas de tejado rojo y un castillo al fondo.',
+    licenciaFuente: 'Licencia de la letra Jersey (SIL OFL 1.1)',
+    noEncontrada: { titulo: 'Esta página no existe', texto: 'Puede que la dirección esté mal escrita o que la página haya cambiado de sitio.', boton: 'Ir al inicio' },
+    seccion: {
+      juego: { ruta: 'juego', menu: 'El juego', titulo: 'El juego', resumen: 'Qué es Ringward, cómo se juega y capturas.', descripcion: 'Qué es Ringward: First Ring y cómo se juega. Sección en preparación.' },
+      novedades: { ruta: 'novedades', menu: 'Novedades', titulo: 'Novedades', resumen: 'El diario de desarrollo, versión a versión.', descripcion: 'El diario de desarrollo de Ringward: First Ring. Sección en preparación.' },
+      mundo: { ruta: 'mundo', menu: 'El mundo', titulo: 'El mundo', resumen: 'Los anillos y los pueblos que los habitan.', descripcion: 'El mundo de Ringward: sus anillos y sus pueblos. Sección en preparación.' },
+      lenguas: { ruta: 'lenguas', menu: 'Lenguas', titulo: 'Lenguas', resumen: 'Quién habla cada lengua y cómo se escribe.', descripcion: 'Las lenguas del mundo de Ringward y sus alfabetos. Sección en preparación.' },
+      libro: { ruta: 'libro', menu: 'El libro', titulo: 'El libro', resumen: 'Entre cicatrices y promesas, por capítulos.', descripcion: 'Entre cicatrices y promesas, el libro del mundo de Ringward. Sección en preparación.' },
+      guia: { ruta: 'guia', menu: 'Guía', titulo: 'Guía', resumen: 'Criaturas, objetos y recetas del juego.', descripcion: 'La guía de Ringward: First Ring: criaturas, objetos y recetas. Sección en preparación.' },
+      acerca: { ruta: 'acerca-de', menu: 'Acerca de', titulo: 'Acerca de', resumen: 'Quién hace el juego y los créditos.', descripcion: 'Quién hace Ringward: First Ring y los créditos. Sección en preparación.' },
+    },
+  },
+  en: {
+    idioma: 'English',
+    saltar: 'Skip to content',
+    menu: 'Menu',
+    menuPrincipal: 'Main menu',
+    otroIdioma: 'Español',
+    inicio: {
+      menu: 'Home',
+      titulo: 'Ringward: First Ring',
+      descripcion: 'Ringward: First Ring, an open-world role-playing game made of blocks. In development.',
+      frase: 'An open-world role-playing game made of blocks, set in a world of rings.',
+      estado: 'In development',
+      estadoTexto: 'The game is not available to download yet.',
+      recorre: 'What this site will have',
+    },
+    preparacion: 'In preparation',
+    preparacionTexto: 'This section is still empty.',
+    volver: 'Back to home',
+    rssTexto: 'Follow the news by RSS',
+    rssTitulo: 'Ringward news',
+    altPortada: 'A river crosses a meadow made of blocks, with trees, red-roofed houses and a castle in the distance.',
+    licenciaFuente: 'Jersey font licence (SIL OFL 1.1)',
+    noEncontrada: { titulo: 'This page does not exist', texto: 'The address may be misspelled, or the page may have moved.', boton: 'Go to home' },
+    seccion: {
+      juego: { ruta: 'game', menu: 'The game', titulo: 'The game', resumen: 'What Ringward is, how it plays, and screenshots.', descripcion: 'What Ringward: First Ring is and how it plays. Section in preparation.' },
+      novedades: { ruta: 'news', menu: 'News', titulo: 'News', resumen: 'The development diary, version by version.', descripcion: 'The development diary of Ringward: First Ring. Section in preparation.' },
+      mundo: { ruta: 'world', menu: 'The world', titulo: 'The world', resumen: 'The rings and the peoples who live in them.', descripcion: 'The world of Ringward: its rings and its peoples. Section in preparation.' },
+      lenguas: { ruta: 'languages', menu: 'Languages', titulo: 'Languages', resumen: 'Who speaks each language and how it is written.', descripcion: 'The languages of the world of Ringward and their alphabets. Section in preparation.' },
+      libro: { ruta: 'book', menu: 'The book', titulo: 'The book', resumen: 'Entre cicatrices y promesas, chapter by chapter.', descripcion: 'Entre cicatrices y promesas, the book set in the world of Ringward. Section in preparation.' },
+      guia: { ruta: 'guide', menu: 'Guide', titulo: 'Guide', resumen: 'Creatures, items and recipes from the game.', descripcion: 'The Ringward: First Ring guide: creatures, items and recipes. Section in preparation.' },
+      acerca: { ruta: 'about', menu: 'About', titulo: 'About', resumen: 'Who makes the game, and the credits.', descripcion: 'Who makes Ringward: First Ring, and the credits. Section in preparation.' },
+    },
+  },
+};
+
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/** Dirección de un archivo o página de la web, con la carpeta base delante. */
+export const enlace = (ruta: string) => `${BASE}/${ruta}`;
+
+/** Dirección de una página en un idioma. */
+export const enlacePagina = (idioma: Idioma, pagina: Pagina) =>
+  enlace(pagina === 'inicio' ? `${idioma}/` : `${idioma}/${TEXTOS[idioma].seccion[pagina].ruta}/`);
+
+export const otroIdioma = (idioma: Idioma): Idioma => (idioma === 'es' ? 'en' : 'es');

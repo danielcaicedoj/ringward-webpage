@@ -1,0 +1,28 @@
+---
+import Base from '../../plantillas/Base.astro';
+import { IDIOMAS, SECCIONES, TEXTOS, enlacePagina, type Idioma } from '../../textos';
+
+export const getStaticPaths = () => IDIOMAS.map((idioma) => ({ params: { idioma } }));
+const idioma = Astro.params.idioma as Idioma;
+const t = TEXTOS[idioma];
+---
+
+<Base idioma={idioma} pagina="inicio">
+  <div class="presentacion ventana">
+    <p class="frase">{t.inicio.frase}</p>
+    <p><span class="etiqueta etiqueta--medias">{t.inicio.estado}</span> {t.inicio.estadoTexto}</p>
+  </div>
+  <h2>{t.inicio.recorre}</h2>
+  <ul class="indice">
+    {
+      SECCIONES.map((s) => (
+        <li>
+          <a class="tarjeta" href={enlacePagina(idioma, s)}>
+            <strong>{t.seccion[s].titulo}</strong>
+            {t.seccion[s].resumen}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

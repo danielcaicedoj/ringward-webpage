@@ -1,0 +1,26 @@
+---
+import { SECCIONES, TEXTOS, enlacePagina, type Idioma, type Pagina } from '../textos';
+
+interface Props {
+  idioma: Idioma;
+  actual?: Pagina;
+}
+const { idioma, actual } = Astro.props;
+const t = TEXTOS[idioma];
+const paginas = [
+  { pagina: 'inicio' as Pagina, texto: t.inicio.menu },
+  ...SECCIONES.map((s) => ({ pagina: s as Pagina, texto: t.seccion[s].menu })),
+];
+---
+
+<ul class="menu">
+  {
+    paginas.map(({ pagina, texto }) => (
+      <li>
+        <a href={enlacePagina(idioma, pagina)} aria-current={pagina === actual ? 'page' : undefined}>
+          {texto}
+        </a>
+      </li>
+    ))
+  }
+</ul>

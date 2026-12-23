@@ -1,0 +1,26 @@
+---
+import Base from '../../plantillas/Base.astro';
+import { IDIOMAS, SECCIONES, TEXTOS, enlace, enlacePagina, type Idioma, type Seccion } from '../../textos';
+
+export const getStaticPaths = () =>
+  IDIOMAS.flatMap((idioma) =>
+    SECCIONES.map((clave) => ({ params: { idioma, seccion: TEXTOS[idioma].seccion[clave].ruta }, props: { clave } })),
+  );
+const idioma = Astro.params.idioma as Idioma;
+const { clave } = Astro.props as { clave: Seccion };
+const t = TEXTOS[idioma];
+const s = t.seccion[clave];
+---
+
+<Base idioma={idioma} pagina={clave}>
+  <article class="seccion ventana">
+    <h1>{s.titulo}</h1>
+    <p><span class="etiqueta etiqueta--medias">{t.preparacion}</span></p>
+    <p>{s.resumen} {t.preparacionTexto}</p>
+    {clave === 'acerca' && <p><a href={enlace('licencias/jersey-ofl.txt')}>{t.licenciaFuente}</a></p>}
+    <p class="acciones">
+      <a class="boton" href={enlacePagina(idioma, 'inicio')}>{t.volver}</a>
+      {clave === 'novedades' && <a href={enlace(`${idioma}/rss.xml`)}>{t.rssTexto}</a>}
+    </p>
+  </article>
+</Base>

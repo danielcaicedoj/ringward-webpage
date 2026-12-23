@@ -1,0 +1,18 @@
+---
+import Sola from '../plantillas/Sola.astro';
+import { IDIOMAS, TEXTOS, enlacePagina } from '../textos';
+---
+
+<Sola titulo="404 · Ringward" descripcion={TEXTOS.es.noEncontrada.titulo} indexar={false}>
+  <div class="dos">
+    {
+      IDIOMAS.map((i) => (
+        <div lang={i} class="ventana">
+          {i === 'es' ? <h1>{TEXTOS[i].noEncontrada.titulo}</h1> : <h2>{TEXTOS[i].noEncontrada.titulo}</h2>}
+          <p>{TEXTOS[i].noEncontrada.texto}</p>
+          <a class="boton" href={enlacePagina(i, 'inicio')}>{TEXTOS[i].noEncontrada.boton}</a>
+        </div>
+      ))
+    }
+  </div>
+</Sola>

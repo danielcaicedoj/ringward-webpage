@@ -1,5 +1,6 @@
 // Entradas del diario de desarrollo, la más reciente primero. El RSS y la página de Novedades leen de aquí.
 import type { ImageMetadata } from 'astro';
+import conversacion from './imagenes/conversacion.png';
 import plantas from './imagenes/plantas-medicinales.png';
 import type { Idioma } from './textos';
 
@@ -13,6 +14,90 @@ export interface Novedad {
 }
 
 export const NOVEDADES: Novedad[] = [
+  {
+    id: 'vecinos-vivos',
+    fecha: '2026-12-24',
+    titulo: { es: 'Vecinos con memoria y jugadores simulados', en: 'Townsfolk who remember, and simulated players' },
+    resumen: {
+      es: 'La gente del mundo tiene ahora carácter, recuerdos y una vida propia, y por los caminos te cruzas con aventureros que juegan su propia partida.',
+      en: 'The people of the world now have a personality, memories and a life of their own, and on the road you meet adventurers playing their own game.',
+    },
+    puntos: {
+      es: [
+        'Cada vecino tiene su forma de ser, su ánimo y sus rutinas. Recuerda lo que haces por él, y su Amistad cambia cómo te trata y qué precio te pone.',
+        'Conversaciones nuevas: pregúntales por su vida, pide noticias, regatea o hazles un regalo que les guste.',
+        'Cada partida tiene de 8 a 12 jugadores simulados: suben de nivel, comercian, exploran criptas y escriben en el chat. Pueden ser tus amigos o retarte a un duelo.',
+        'Familias, amistades y enemistades entre vecinos: lo que haces por uno les llega a los suyos.',
+        'Cortejo, citas y boda, con un rito distinto según la religión. Dos jugadores también pueden unirse.',
+      ],
+      en: [
+        'Everyone has their own personality, mood and daily routine. They remember what you do for them, and their Friendship changes how they treat you and the prices they ask.',
+        'New conversations: ask about their life, hear the news, haggle, or give them a present they will like.',
+        'Between 8 and 12 simulated players in each game: they level up, trade, explore crypts and write in the chat. They can become your friends or challenge you to a duel.',
+        'Families, friendships and feuds between neighbours: what you do for one person reaches those close to them.',
+        'Courting, dates and weddings, with a different rite for each religion. Two players can be joined too.',
+      ],
+    },
+    imagen: {
+      archivo: conversacion,
+      alt: {
+        es: 'Conversación con Iker, un comerciante enfadado: su ficha, su Amistad y las opciones para comerciar, preguntarle por su vida, pedir novedades o regalarle algo.',
+        en: 'A conversation, in Spanish, with Iker, an angry merchant: his profile, his Friendship, and options to trade, ask about his life, hear the news or give him a present.',
+      },
+    },
+  },
+  {
+    id: 'companeros',
+    fecha: '2026-12-24',
+    titulo: { es: 'Compañeros de aventura y bastón de curación', en: 'Adventuring companions and the healing staff' },
+    resumen: {
+      es: 'Ya no hace falta ir solo: contrata compañeros, dales órdenes y cuida de ellos. Y hay un arma nueva para quien prefiera curar.',
+      en: 'You no longer have to travel alone: hire companions, give them orders and look after them. And there is a new weapon for those who would rather heal.',
+    },
+    puntos: {
+      es: [
+        'Grupos de hasta cuatro, entre jugadores y compañeros. Los encuentras en el Gremio y en las tabernas.',
+        'Seis formas de pelear, del guardián al sanador. Pactas con ellos una parte de la recompensa o un sueldo.',
+        'La tecla K abre tu grupo y la V cambia la postura de todos: agresivos, defensivos, pasivos o esperando.',
+        'Si un compañero cae, puedes levantarlo. Si lo rematan, queda el Rito del Regreso, caro y difícil, para traerlo de vuelta.',
+        'Bastón de curación: una clase de arma nueva, con sus cuatro habilidades, que cura a los tuyos y daña más a los no muertos.',
+      ],
+      en: [
+        'Parties of up to four, players and companions together. You will find companions at the Guild and in taverns.',
+        'Six ways to fight, from guardian to healer. You agree on a share of the reward or a wage.',
+        'K opens your party, and V changes everyone\'s stance: aggressive, defensive, passive or waiting.',
+        'If a companion falls, you can help them up. If they are finished off, there is the costly and difficult Rite of Return to bring them back.',
+        'Healing staff: a new weapon class with four abilities of its own, which heals your side and deals more damage to the undead.',
+      ],
+    },
+  },
+  {
+    id: 'pueblos-y-reinos',
+    fecha: '2026-12-24',
+    titulo: { es: 'Pueblos y reinos que reaccionan', en: 'Towns and kingdoms that react' },
+    resumen: {
+      es: 'Enemigos que vuelven a por ti, testigos que hablan, reyes con ambiciones y mercados que notan lo que vendes.',
+      en: 'Enemies who come back for you, witnesses who talk, kings with ambitions, and markets that notice what you sell.',
+    },
+    puntos: {
+      es: [
+        'Algunos enemigos que te vencen o se te escapan ganan un nombre, recuerdan la pelea y vuelven más fuertes.',
+        'Las misiones de los pueblos salen de lo que les pasa: falta un material, hay un nido cerca o una caravana no ha llegado.',
+        'Un delito cuenta cuando alguien lo ve y lo cuenta. Puedes pagar la multa o convencer al testigo.',
+        'Los reyes declaran guerras y firman alianzas por sus propios motivos. En tus bases, los soldados tienen moral y lealtad.',
+        'Los precios suben y bajan según lo que sobra y lo que falta, y cada ruta de caravanas tiene su caravanero, que recuerda si lo ayudaste.',
+        'Los templos celebran fiestas, y tus mascotas y monturas tienen su propio carácter.',
+      ],
+      en: [
+        'Some enemies who beat you or get away earn a name, remember the fight and come back stronger.',
+        'Town quests come from what is really going on: a material is running out, there is a nest nearby, or a caravan never arrived.',
+        'A crime counts once someone sees it and tells. You can pay the fine or win the witness over.',
+        'Kings declare wars and sign alliances for reasons of their own. At your bases, soldiers have morale and loyalty.',
+        'Prices rise and fall with what is plentiful and what is scarce, and each caravan route has its own caravaneer, who remembers whether you helped.',
+        'Temples hold festivals, and your pets and mounts have a character of their own.',
+      ],
+    },
+  },
   {
     id: 'plantas-medicinales',
     fecha: '2026-12-23',

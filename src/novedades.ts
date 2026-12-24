@@ -58,14 +58,14 @@ export const NOVEDADES: Novedad[] = [
       es: [
         'Grupos de hasta cuatro, entre jugadores y compañeros. Los encuentras en el Gremio y en las tabernas.',
         'Seis formas de pelear, del guardián al sanador. Pactas con ellos una parte de la recompensa o un sueldo.',
-        'La tecla K abre tu grupo y la V cambia la postura de todos: agresivos, defensivos, pasivos o esperando.',
+        'Llevas a todos desde la ventana de tu grupo, y la tecla V cambia la postura de todos: agresivos, defensivos, pasivos o esperando.',
         'Si un compañero cae, puedes levantarlo. Si lo rematan, queda el Rito del Regreso, caro y difícil, para traerlo de vuelta.',
         'Bastón de curación: una clase de arma nueva, con sus cuatro habilidades, que cura a los tuyos y daña más a los no muertos.',
       ],
       en: [
         'Parties of up to four, players and companions together. You will find companions at the Guild and in taverns.',
         'Six ways to fight, from guardian to healer. You agree on a share of the reward or a wage.',
-        'K opens your party, and V changes everyone\'s stance: aggressive, defensive, passive or waiting.',
+        'You manage everyone from the party window, and V changes everyone\'s stance: aggressive, defensive, passive or waiting.',
         'If a companion falls, you can help them up. If they are finished off, there is the costly and difficult Rite of Return to bring them back.',
         'Healing staff: a new weapon class with four abilities of its own, which heals your side and deals more damage to the undead.',
       ],

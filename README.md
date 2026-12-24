@@ -4,7 +4,7 @@ Web estática hecha con [Astro](https://astro.build), en español (`/es/`) y en 
 
 ```
 npm ci
-npm run dev      # verla mientras se cambia: http://localhost:4321/ringward-web/
+npm run dev      # verla mientras se cambia: http://localhost:4321/ringward-webpage/
 npm run build    # construirla en dist/
 npm run revisar  # enlaces, idiomas, textos alternativos y peso de la portada
 npm run preview  # ver lo construido

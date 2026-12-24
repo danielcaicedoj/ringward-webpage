@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 
 const DIST = 'dist';
 const SITIO = 'https://danielcaicedoj.github.io';
-const BASE = '/ringward-web/';
+const BASE = '/ringward-webpage/';
 const errores = [];
 const todos = readdirSync(DIST, { recursive: true }).map((f) => join(DIST, f)).filter((f) => statSync(f).isFile());
 const paginas = todos.filter((f) => f.endsWith('.html'));

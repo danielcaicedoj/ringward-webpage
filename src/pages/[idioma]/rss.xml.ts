@@ -19,6 +19,7 @@ export function GET({ params, site }: APIContext) {
       pubDate: new Date(n.fecha),
       link: `${pagina}#${n.id}`,
     })),
+    trailingSlash: false, // si no, añade una barra detrás del ancla y el enlace no llega a la entrada
     customData: `<language>${idioma}</language>`,
   });
 }

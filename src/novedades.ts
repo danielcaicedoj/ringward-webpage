@@ -2,6 +2,13 @@
 import type { ImageMetadata } from 'astro';
 import conversacion from './imagenes/conversacion.png';
 import plantas from './imagenes/plantas-medicinales.png';
+import campamentoRuhai from './imagenes/campamento-ruhai.png';
+import gromgatt from './imagenes/gromgatt-gran-salon.png';
+import lumbral from './imagenes/lumbral-biblioteca.png';
+import gremio from './imagenes/gremio-curtidores.png';
+import lonja from './imagenes/lonja-mayor.png';
+import escritura from './imagenes/escritura.png';
+import tumba from './imagenes/mazmorra-tumba.png';
 import type { Idioma } from './textos';
 
 export interface Novedad {
@@ -14,6 +21,228 @@ export interface Novedad {
 }
 
 export const NOVEDADES: Novedad[] = [
+  {
+    id: 'civilizaciones',
+    fecha: '2026-12-25',
+    titulo: { es: 'Cinco civilizaciones con nombre propio', en: 'Five civilizations with a name of their own' },
+    resumen: {
+      es: 'Velmora, Manbar, Grômgatt, Lūnmián y los Rúhai ya tienen su sitio en el mapa, el mismo en todas las partidas.',
+      en: 'Velmora, Manbar, Grômgatt, Lūnmián and the Rúhai now have their place on the map, the same in every game.',
+    },
+    puntos: {
+      es: [
+        'Velmora: el imperio de los humanos, con su emperador, su corte y una colonia en otra isla.',
+        'Manbar: el reino de los elfos, entre bosques antiguos. Recuerdan mucho y se fían poco de Velmora.',
+        'Grômgatt: el reino de los enanos. Lo que se ve desde fuera es solo la puerta.',
+        'Lūnmián: un reino tranquilo de maestros y monjes que no hace guerras.',
+        'Los Rúhai, el pueblo bestia: su gran campamento, en plena selva, reúne a sus dos linajes, Gádai y Núsai.',
+        'Cada una tiene su gente, sus creencias y sus alianzas, y personajes con nombre con los que puedes hablar.',
+      ],
+      en: [
+        'Velmora: the empire of humans, with its emperor, its court and a colony on another island.',
+        'Manbar: the kingdom of the elves, among ancient woods. They remember a great deal and trust Velmora very little.',
+        'Grômgatt: the kingdom of the dwarves. What you see from outside is only the gate.',
+        'Lūnmián: a peaceful kingdom of masters and monks that wages no wars.',
+        'The Rúhai, the beast people: their great camp, deep in the jungle, brings together their two lineages, Gádai and Núsai.',
+        'Each has its own people, beliefs and alliances, and named characters you can talk to.',
+      ],
+    },
+    imagen: {
+      archivo: campamentoRuhai,
+      alt: {
+        es: 'El gran campamento Rúhai: tiendas de pieles alrededor de una hoguera, con un arco de madera a la entrada y árboles altos detrás.',
+        en: 'The Great Rúhai Camp: hide tents around a bonfire, with a wooden arch at the entrance and tall trees behind.',
+      },
+    },
+  },
+  {
+    id: 'ciudades-enanas',
+    fecha: '2026-12-25',
+    titulo: { es: 'Ciudades enanas bajo la montaña', en: 'Dwarven cities under the mountain' },
+    resumen: {
+      es: 'Detrás de un portón en la ladera hay ciudades enteras, con su gente, sus tiendas y sus oficios.',
+      en: 'Behind a gate in the mountainside lie whole cities, with their people, shops and trades.',
+    },
+    puntos: {
+      es: [
+        'Grômgatt, la mayor, tiene cinco niveles: gran salón, mercado, templo, barrios de los clanes, viviendas y granjas.',
+        'Tres fortalezas de clan más pequeñas: la Veta Roja, el Martillo Hondo y la Gema Fría.',
+        'Se baja por las escaleras o en montacargas.',
+        'Sus personajes tienen encargos para ti, y cumplirlos te da reputación con los enanos.',
+      ],
+      en: [
+        'Grômgatt, the largest, has five levels: a great hall, a market, a temple, clan districts, homes and farms.',
+        'Three smaller clan fortresses: the Red Vein, the Deep Hammer and the Cold Gem.',
+        'You go down by the stairs or on a freight lift.',
+        'Their characters have tasks for you, and completing them earns you reputation with the dwarves.',
+      ],
+    },
+    imagen: {
+      archivo: gromgatt,
+      alt: {
+        es: 'El gran salón de Grômgatt: canales de lava, alfombras rojas y varios enanos alrededor de una mesa con los emblemas de los clanes.',
+        en: 'The great hall of Grômgatt: channels of lava, red carpets and several dwarves around a table bearing the clan emblems.',
+      },
+    },
+  },
+  {
+    id: 'lumbral',
+    fecha: '2026-12-25',
+    titulo: { es: 'El Colegio de Lumbral', en: 'The College of Lumbral' },
+    resumen: {
+      es: 'Cerca de Velmora hay un colegio de magia, alquimia y escritura en el que puedes matricularte.',
+      en: 'Near Velmora stands a college of magic, alchemy and writing, and you can enrol.',
+    },
+    puntos: {
+      es: [
+        'Tres grados: Estudiante, Licenciado y Maestro. Cada uno tiene su cuota, y para subir hace falta reputación en el Colegio.',
+        'Lecciones diarias con sus maestros: mejoran tu manejo del bastón, tu alquimia o tu escritura.',
+        'Biblioteca, observatorio, jardín de plantas, laboratorios y tiendas que venden más cosas según tu grado.',
+        'Duelos en un círculo en el que nadie puede morir, también entre jugadores, y un torneo cada siete días.',
+      ],
+      en: [
+        'Three degrees: Student, Graduate and Master. Each has its fee, and moving up takes reputation at the College.',
+        'Daily lessons with its masters: they improve your skill with the staff, your alchemy or your writing.',
+        'A library, an observatory, a plant garden, laboratories, and shops that sell more as your degree rises.',
+        'Duels in a circle where no one can die, between players too, and a tournament every seven days.',
+      ],
+    },
+    imagen: {
+      archivo: lumbral,
+      alt: {
+        es: 'La biblioteca de Lumbral, redonda y llena de estanterías de colores, con estudiantes leyendo en sus atriles.',
+        en: 'The library of Lumbral, round and lined with colourful bookshelves, with students reading at their lecterns.',
+      },
+    },
+  },
+  {
+    id: 'gremios-de-oficio',
+    fecha: '2026-12-25',
+    titulo: { es: 'Un gremio para cada oficio', en: 'A guild for every trade' },
+    resumen: {
+      es: 'Los doce oficios tienen ahora su casa, repartida entre las cinco civilizaciones, y un gran maestro al que convencer.',
+      en: 'All twelve trades now have a home, spread across the five civilizations, and a grandmaster to win over.',
+    },
+    puntos: {
+      es: [
+        'Herreros, joyeros y canteros en Grômgatt; fundidores, albañiles, alquimistas y escribas en Velmora y Lumbral; arqueros y carpinteros en Manbar; tejedores y cocineros en Lūnmián; curtidores con los Rúhai.',
+        'Para llegar a los rangos más altos hay que superar una prueba de maestría: entregar piezas hechas por ti.',
+        'Muchos gremios exponen en sus pedestales las obras que entregas.',
+        'Tiendas que venden más cosas según tu nivel, y encargos de los maestros y sus aprendices.',
+      ],
+      en: [
+        'Smiths, jewellers and stonecutters in Grômgatt; smelters, masons, alchemists and scribes in Velmora and Lumbral; bowyers and carpenters in Manbar; weavers and cooks in Lūnmián; tanners with the Rúhai.',
+        'To reach the highest ranks you must pass a mastery trial: handing in pieces you made yourself.',
+        'Many guilds display the work you hand in on their pedestals.',
+        'Shops that sell more as your level rises, and tasks from the masters and their apprentices.',
+      ],
+    },
+    imagen: {
+      archivo: gremio,
+      alt: {
+        es: 'El patio del gremio de curtidores: pilas de tinte rojas, amarillas y marrones, pieles tensadas y varios Rúhai trabajando.',
+        en: 'The yard of the tanners\' guild: red, yellow and brown dye vats, stretched hides and several Rúhai at work.',
+      },
+    },
+  },
+  {
+    id: 'liga-de-la-balanza',
+    fecha: '2026-12-25',
+    titulo: { es: 'La Liga de la Balanza', en: 'The League of the Scale' },
+    resumen: {
+      es: 'Las caravanas que ves por los caminos son de la Liga, un gremio de comerciantes que no toma partido por nadie. Ahora puedes trabajar con ella.',
+      en: 'The caravans you see on the roads belong to the League, a merchants\' guild that takes no sides. Now you can work with it.',
+    },
+    puntos: {
+      es: [
+        'La Lonja Mayor, junto a Velmora, una Casa en las ciudades y un Puesto en las aldeas amigas.',
+        'Compra y venta al por mayor, con un tablón de precios.',
+        'Contratos para llevar cargas o escoltar una caravana hasta su destino.',
+        'Envíos entre las casas que ya has visitado, por caravana o en barco. Pueden perderse, y por eso hay seguro.',
+        'Con buena reputación tienes mejores precios y más contratos. Robar una caravana la hunde.',
+      ],
+      en: [
+        'The Great Exchange, next to Velmora, a House in the cities and a Post in friendly villages.',
+        'Wholesale buying and selling, with a price board.',
+        'Contracts to deliver cargo or escort a caravan to its destination.',
+        'Shipments between houses you have already visited, by caravan or by ship. They can be lost, which is why there is insurance.',
+        'A good reputation brings better prices and more contracts. Robbing a caravan ruins it.',
+      ],
+    },
+    imagen: {
+      archivo: lonja,
+      alt: {
+        es: 'La Lonja Mayor: un gran edificio de piedra clara con tejado azul y una torre, delante de un patio empedrado.',
+        en: 'The Great Exchange: a large pale stone building with a blue roof and a tower, in front of a paved yard.',
+      },
+    },
+  },
+  {
+    id: 'escritura',
+    fecha: '2026-12-25',
+    titulo: { es: 'Escritura: el oficio del escriba', en: 'Writing: the scribe\'s trade' },
+    resumen: {
+      es: 'Un oficio nuevo: preparar tintas, copiar libros y escribir encantamientos en tus armas y armaduras.',
+      en: 'A new trade: prepare inks, copy books and write enchantments on your weapons and armour.',
+    },
+    puntos: {
+      es: [
+        'La licencia de escriba y tu primer atril llegan al matricularte en Lumbral.',
+        'Tintas cargadas con la esencia de los materiales que elijas.',
+        'Copias de los libros de recetas que conoces y pergaminos de retorno a los pueblos que has visitado.',
+        'Trece encantamientos, uno por pieza: mejoran sus estadísticas o le dan un efecto al golpear o al parar.',
+        'Si no quieres escribir tú, los escribas de Lumbral lo hacen por dinero. Los materiales los pones tú.',
+      ],
+      en: [
+        'Your scribe\'s license and first lectern come with enrolment at Lumbral.',
+        'Inks charged with the essence of the materials you choose.',
+        'Copies of the recipe books you know, and return scrolls to towns you have visited.',
+        'Thirteen enchantments, one per piece: they improve its stats or add an effect when you strike or block.',
+        'If you would rather not write, the scribes of Lumbral will do it for a price. You bring the materials.',
+      ],
+    },
+    imagen: {
+      archivo: escritura,
+      alt: {
+        es: 'El minijuego de escritura, en español: una pluma traza caracteres sobre el atril y una barra marca el momento de cada golpe.',
+        en: 'The writing minigame, in Spanish: a quill traces characters on the lectern while a bar marks the timing of each stroke.',
+      },
+    },
+  },
+  {
+    id: 'mazmorras-nuevas',
+    fecha: '2026-12-25',
+    titulo: { es: 'Cinco clases de mazmorras nuevas', en: 'Five new kinds of dungeon' },
+    resumen: {
+      es: 'Cada una tiene sus salas, sus peligros y su jefe, y su recorrido cambia de una a otra.',
+      en: 'Each has its own rooms, dangers and boss, and no two are laid out the same.',
+    },
+    puntos: {
+      es: [
+        'Tumbas hundidas en el desierto, con sellos que encontrar, trampas de arena y ofrendas que quizá sea mejor no tocar.',
+        'Torres de nigromantes, que se suben piso a piso.',
+        'Las minas perdidas de Grômgatt, con vagonetas, montacargas y un gas que arde con cualquier llama.',
+        'Campamentos de guerra al aire libre, con empalizadas y prisioneros a los que puedes liberar para que peleen contigo.',
+        'Colmenas de arañas en los bosques oscuros, donde las telas más gruesas solo ceden con fuego.',
+        'En muchas hay atajos, salas secretas y encuentros inesperados. Una semana después de vencer al jefe, la mazmorra vuelve a llenarse.',
+      ],
+      en: [
+        'Sunken tombs in the desert, with seals to find, sand traps and offerings that may be best left alone.',
+        'Necromancers\' towers, climbed floor by floor.',
+        'The lost mines of Grômgatt, with minecarts, freight lifts and a gas that any flame will ignite.',
+        'Open-air war camps, with palisades and prisoners you can free to fight at your side.',
+        'Spider hives in the dark forests, where the thickest webs give way only to fire.',
+        'Many of them hold shortcuts, secret rooms and unexpected encounters. A week after the boss falls, the dungeon fills up again.',
+      ],
+    },
+    imagen: {
+      archivo: tumba,
+      alt: {
+        es: 'Una sala de una tumba, con el suelo azul, columnas de piedra y braseros encendidos.',
+        en: 'A chamber in a tomb, with a blue floor, stone columns and lit braziers.',
+      },
+    },
+  },
   {
     id: 'vecinos-vivos',
     fecha: '2026-12-24',

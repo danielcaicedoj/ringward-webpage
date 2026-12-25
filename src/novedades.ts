@@ -9,6 +9,11 @@ import gremio from './imagenes/gremio-curtidores.png';
 import lonja from './imagenes/lonja-mayor.png';
 import escritura from './imagenes/escritura.png';
 import tumba from './imagenes/mazmorra-tumba.png';
+import pesca from './imagenes/pesca.png';
+import armaduras from './imagenes/armaduras-por-piezas.png';
+import armas from './imagenes/armas-por-piezas.png';
+import carta from './imagenes/mision-carta.png';
+import faro from './imagenes/isla-del-faro.png';
 import type { Idioma } from './textos';
 
 export interface Novedad {
@@ -21,6 +26,199 @@ export interface Novedad {
 }
 
 export const NOVEDADES: Novedad[] = [
+  {
+    id: 'pesca',
+    fecha: '2026-12-25',
+    titulo: { es: 'Ya se puede pescar', en: 'You can now go fishing' },
+    resumen: {
+      es: 'Un oficio nuevo: 48 peces y 9 legendarios repartidos por mares, ríos, lagos, estanques y charcas.',
+      en: 'A new trade: 48 fish and 9 legendary ones, spread across seas, rivers, lakes, ponds and marsh pools.',
+    },
+    puntos: {
+      es: [
+        'Lanza el corcho, responde cuando pique y gana el tira y afloja: tienes que mantener al pez dentro de la red.',
+        'Lo que pica depende del agua, del lugar y de la hora. Hay nueve cañas, y cada una sirve para aguas más lejanas que la anterior.',
+        'Busca los bancos de peces: ahí pican antes. En los dorados, con la caña, el cebo y la hora adecuados, puede picar un legendario.',
+        'El pescado se cocina, se vende y sirve para domar algunas mascotas y monturas. También puedes sacar un cofrecito, un mensaje en una botella o una bota vieja.',
+        'En algunos pueblos cerca del agua vive un pescador, que paga mejor los peces y tiene encargos.',
+        'El Bestiario tiene una pestaña para los peces, y el primer legendario de cada clase te da un trofeo para la pared.',
+        'En compañía, cada uno pesca lo suyo y ve pescar a los demás.',
+      ],
+      en: [
+        'Cast your float, react when something bites and win the tug of war: you have to keep the fish inside the net.',
+        'What bites depends on the water, the place and the time of day. There are nine rods, each one fit for more distant waters than the last.',
+        'Look for schools of fish: they bite sooner there. In the golden ones, with the right rod, bait and hour, a legendary fish may bite.',
+        'Fish can be cooked, sold and used to tame some pets and mounts. You may also pull up a small chest, a message in a bottle or an old boot.',
+        'Some towns near the water have a fisher, who pays more for your catch and has tasks for you.',
+        'The Bestiary has a tab for fish, and the first legendary fish of each kind earns you a trophy for your wall.',
+        'When you play with others, everyone lands their own fish and can watch the rest at it.',
+      ],
+    },
+    imagen: {
+      archivo: pesca,
+      alt: {
+        es: 'Un personaje pesca desde la orilla: el sedal llega hasta un corcho rojo y, encima de él, una barra muestra al pez dentro de la red.',
+        en: 'A character fishing from the shore: the line runs out to a red float and, above the character, a bar shows the fish inside the net.',
+      },
+    },
+  },
+  {
+    id: 'personajes-viajeros',
+    fecha: '2026-12-25',
+    titulo: { es: 'Tu personaje viaja contigo', en: 'Your character travels with you' },
+    resumen: {
+      es: 'El personaje y el mundo se guardan por separado: con el mismo personaje puedes entrar en cualquiera de tus mundos o en el de un amigo.',
+      en: 'Characters and worlds are now saved separately: the same character can enter any of your worlds, or a friend\'s.',
+    },
+    puntos: {
+      es: [
+        'Viajan contigo el nivel, el equipo, el dinero, los oficios, los logros y el Bestiario, además de la mascota y la montura que lleves.',
+        'Cada mundo guarda lo que hiciste en él: tus casas, tu reputación, tus misiones y el mapa que has explorado.',
+        'Para jugar, eliges personaje y luego mundo, y puedes abrir ese mundo a tus amigos.',
+        'En un mundo con trucos se pierden los logros. El juego te avisa antes de entrar, y en compañía cada jugador decide si sigue.',
+        'Cada personaje tiene copias de seguridad, y las partidas de antes se convierten solas.',
+      ],
+      en: [
+        'Your level, gear, money, trades, achievements and Bestiary come with you, along with the pet and the mount you have with you.',
+        'Each world keeps what you did there: your houses, your reputation, your quests and the map you have explored.',
+        'To play, you pick a character and then a world, and you can open that world to your friends.',
+        'Worlds with cheats cost you your achievements. The game warns you before you enter, and when you play with others, each player decides whether to stay.',
+        'Every character has backup copies, and older saves are converted automatically.',
+      ],
+    },
+  },
+  {
+    id: 'armaduras-por-piezas',
+    fecha: '2026-12-25',
+    titulo: { es: 'Armaduras a tu medida', en: 'Armour made to measure' },
+    resumen: {
+      es: 'Metal, cuero o tela: ahora eliges cómo está hecha cada pieza de tu armadura y qué lleva por dentro.',
+      en: 'Metal, leather or cloth: you now choose how each piece of your armour is made and what goes inside it.',
+    },
+    puntos: {
+      es: [
+        'En el metal y el cuero eliges hechura y forro: placas, malla, escamas, cuero cocido, piel de abrigo, seda...',
+        'La armadura de tela es nueva y está pensada para magos y curanderos. Eliges tejido y bordado, y hay nueve telas.',
+        'Resistencias al sangrado, al aturdimiento, a los empujones, a la perforación y a los ataques a distancia. Ninguna hechura es la mejor en todo.',
+        'Algunas criaturas ahora te hacen sangrar, y otras atraviesan parte de tu defensa.',
+        'Los cascos se adaptan a las ocho razas, con sitio para orejas, colmillos, hocicos y crestas.',
+      ],
+      en: [
+        'For metal and leather you choose the build and the lining: plates, mail, scales, boiled leather, warm fur, silk...',
+        'Cloth armour is new and made with mages and healers in mind. You choose the weave and the embroidery, and there are nine cloths.',
+        'Resistance to bleeding, stuns, knockback, piercing and ranged attacks. No single build is best at everything.',
+        'Some creatures can now make you bleed, and others pierce part of your defence.',
+        'Helmets fit all eight races, with room for ears, tusks, snouts and crests.',
+      ],
+    },
+    imagen: {
+      archivo: armaduras,
+      alt: {
+        es: 'Seis armaduras de metal, cuero y tela, una por fila, puestas en personajes de las ocho razas.',
+        en: 'Six suits of metal, leather and cloth armour, one per row, worn by characters of all eight races.',
+      },
+    },
+  },
+  {
+    id: 'armas-por-piezas',
+    fecha: '2026-12-25',
+    titulo: { es: 'Fabrica tus armas pieza a pieza', en: 'Build your weapons piece by piece' },
+    resumen: {
+      es: 'Al fabricar un arma eliges sus dos piezas, y con ellas cambian su aspecto y su forma de pegar.',
+      en: 'When you craft a weapon you choose its two parts, and they change how it looks and how it hits.',
+    },
+    puntos: {
+      es: [
+        'Cabezal y mango en las armas de cerca, palas y cuerda en los arcos, arco y mecanismo en las ballestas, forma y refuerzo en los escudos.',
+        'Cada pieza da algo y quita algo: más daño y menos velocidad, más alcance, golpes que hacen sangrar o que atraviesan la defensa.',
+        'Ves el arma en 3D y lo que cambia antes de gastar los materiales.',
+        'En los bastones eliges el remate, que solo cambia el aspecto.',
+        'Las piezas mejores se abren al subir de rango en el oficio. También puedes despiezar un arma para aprender de ella.',
+        'La katana ya se puede forjar, en los nueve metales.',
+      ],
+      en: [
+        'Head and grip for melee weapons, limbs and string for bows, prod and mechanism for crossbows, shape and reinforcement for shields.',
+        'Every part gives something and takes something away: more damage but less speed, longer reach, blows that cause bleeding or pierce defence.',
+        'You see the weapon in 3D, and what changes, before using up any materials.',
+        'For staffs you choose the headpiece, which only changes how they look.',
+        'Better parts unlock as you rise through the ranks of the trade. You can also take a weapon apart to learn from it.',
+        'Katanas can now be forged, in all nine metals.',
+      ],
+    },
+    imagen: {
+      archivo: armas,
+      alt: {
+        es: 'La ventana del yunque con un estoque de hierro: el arma en 3D, las listas para elegir cabezal y mango, y lo que cambia con ellos.',
+        en: 'The anvil window, in Spanish, with an iron estoc: the weapon in 3D, the lists to choose its head and grip, and what they change.',
+      },
+    },
+  },
+  {
+    id: 'misiones-por-pasos',
+    fecha: '2026-12-25',
+    titulo: { es: 'Misiones con decisiones', en: 'Quests with choices' },
+    resumen: {
+      es: 'Catorce historias de varios pasos que nacen de lo que le pasa a la gente de los pueblos, y que acaban según lo que decidas.',
+      en: 'Fourteen stories in several steps that grow out of what happens to the people in the towns, and that end according to what you decide.',
+    },
+    puntos: {
+      es: [
+        'Un ladrón en el pueblo, una fiebre, dos vecinos enfrentados, una boda sin anillo, una carta que nadie debe verte llevar...',
+        'Pregunta a los vecinos si tienen trabajo, o mira el cartel especial del Gremio.',
+        'Sigue huellas, busca pistas, convence, pon paz, acusa o perdona. Puedes vencer a alguien sin matarlo.',
+        'Lo que decides se nota después: en los precios, en tu reputación y en lo que la gente recuerda de ti.',
+        'Si fallas, no muere nadie por ello, pero alguien puede volver herido.',
+        'Un diario nuevo, en la tecla J, guarda tus misiones y tus pistas.',
+      ],
+      en: [
+        'A thief in town, a fever, two feuding neighbours, a wedding without a ring, a letter no one must see you carry...',
+        'Ask the townsfolk if they have any work, or look at the special notice at the Guild.',
+        'Follow tracks, look for clues, persuade, make peace, accuse or forgive. You can defeat someone without killing them.',
+        'What you decide shows later: in the prices, in your reputation and in what people remember about you.',
+        'If you fail, no one dies because of it, but someone may come back hurt.',
+        'A new journal, on the J key, keeps your quests and your clues.',
+      ],
+    },
+    imagen: {
+      archivo: carta,
+      alt: {
+        es: 'Dalia, una vecina, te pide que lleves una carta en secreto a otro pueblo, con los botones para aceptar o volver.',
+        en: 'A conversation, in Spanish, in which Dalia, a townswoman, asks you to carry a letter to another town in secret, with buttons to accept or go back.',
+      },
+    },
+  },
+  {
+    id: 'isla-del-faro',
+    fecha: '2026-12-25',
+    titulo: { es: 'La Isla del Faro, tu primer destino', en: 'Lighthouse Isle, your first destination' },
+    resumen: {
+      es: 'Los personajes nuevos empiezan en una isla tranquila donde se aprende a jugar jugando, en unos 25 minutos.',
+      en: 'New characters start on a quiet island where you learn to play by playing, in about 25 minutes.',
+    },
+    puntos: {
+      es: [
+        'Nueve paradas: el muelle, el bosque y la cantera, el taller, la armería, los prados, una gruta, la aldea, el establo y el faro.',
+        'En la armería pruebas doce armas con todas sus habilidades antes de quedarte con una.',
+        'Aquí morir no cuesta nada, y los golpes duelen la mitad.',
+        'Al encender el faro llega el barco. Eliges en qué ciudad de la costa empezar y te vas con equipo, provisiones y un caballo.',
+        'Se puede hacer en compañía. Cuando la hayas terminado una vez, tus siguientes personajes podrán saltársela.',
+      ],
+      en: [
+        'Nine stops: the dock, the woods and quarry, the workshop, the armoury, the meadows, a grotto, the village, the stable and the lighthouse.',
+        'At the armoury you try out twelve weapons with all their abilities before keeping one.',
+        'Dying costs nothing here, and blows hurt half as much.',
+        'Light the lighthouse and the ship arrives. You choose which coastal city to start in, and leave with gear, provisions and a horse.',
+        'You can play it with others. Once you have finished it, your next characters can skip it.',
+      ],
+    },
+    imagen: {
+      archivo: faro,
+      alt: {
+        es: 'El faro de la isla visto de frente y desde arriba: una torre de franjas rojas y blancas, con un personaje junto a la puerta.',
+        en: 'The island\'s lighthouse seen from the front and from above: a tower with red and white stripes, with a character by the door.',
+      },
+    },
+  },
   {
     id: 'civilizaciones',
     fecha: '2026-12-25',

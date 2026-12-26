@@ -14,6 +14,10 @@ import armaduras from './imagenes/armaduras-por-piezas.png';
 import armas from './imagenes/armas-por-piezas.png';
 import carta from './imagenes/mision-carta.png';
 import faro from './imagenes/isla-del-faro.png';
+import fiesta from './imagenes/fiesta-larga-noche.png';
+import comercio from './imagenes/comercio-ofertas.png';
+import nido from './imagenes/nido-de-dragon.png';
+import velas from './imagenes/barco-velas-negras.png';
 import type { Idioma } from './textos';
 
 export interface Novedad {
@@ -26,6 +30,148 @@ export interface Novedad {
 }
 
 export const NOVEDADES: Novedad[] = [
+  {
+    id: 'facciones-malvadas',
+    fecha: '2026-12-25',
+    titulo: { es: 'La vida al otro lado de la ley', en: 'Life on the wrong side of the law' },
+    resumen: {
+      es: 'Cuatro facciones de forajidos te abren la puerta, cada una con su prueba, sus rangos y su propia historia.',
+      en: 'Four outlaw factions open their doors to you, each with its own trial, ranks and story.',
+    },
+    puntos: {
+      es: [
+        'La Horda Verde, una hermandad de piratas, una orden de nigromantes y las bandas de los caminos.',
+        'Cada una te pide algo distinto para entrar: ganar un duelo, llevar una carga sin que la vea un guardia...',
+        'Al subir de rango ganas ventajas: un huargo de montura, una escolta, ballesteros en tu barco o velas negras.',
+        'Trabajos nuevos, como el contrabando, los abordajes o los asaltos a caravanas.',
+        'Entre ellas hay treguas y enemistades, y romper la paz se paga. Los reinos enemigos de tu facción te perseguirán.',
+        'Cada facción tiene su sede y una historia en la que eliges bando, y lo que decidas deja huella en el mundo. Uno de los finales sigue en desarrollo.',
+        'Si te arrepientes a tiempo, hay formas de volver al buen camino.',
+      ],
+      en: [
+        'The Green Horde, a brotherhood of pirates, an order of necromancers and the gangs of the roads.',
+        'Each asks something different before letting you in: winning a duel, carrying a cargo past the guards unseen...',
+        'Rising through the ranks brings perks: a warg to ride, an escort, crossbowmen aboard your ship or black sails.',
+        'New jobs, such as smuggling, boarding ships or raiding caravans.',
+        'There are truces and feuds among them, and breaking the peace has a price. Kingdoms hostile to your faction will hunt you.',
+        'Each faction has its headquarters and a story where you pick a side, and your choice leaves its mark on the world. One of the endings is still in development.',
+        'If you repent in time, there are ways back to the right path.',
+      ],
+    },
+    imagen: {
+      archivo: velas,
+      alt: {
+        es: 'Un barco de madera con velas negras y rojas navega con su tripulación en cubierta.',
+        en: 'A wooden ship with black and red sails under way, its crew on deck.',
+      },
+    },
+  },
+  {
+    id: 'comercio-por-ofertas',
+    fecha: '2026-12-25',
+    titulo: { es: 'Vende a quien mejor te pague', en: 'Sell to whoever pays best' },
+    resumen: {
+      es: 'La ventana de comercio es nueva: pones lo que quieres vender en una bandeja y ves la oferta antes de aceptar.',
+      en: 'The trading window is new: place what you want to sell on a tray and see the offer before you accept.',
+    },
+    puntos: {
+      es: [
+        'Los comerciantes compran casi cualquier cosa, pero cada oficio paga según lo que le interesa: el herrero, más por el mineral; el posadero, más por la comida.',
+        'Un punto de color en cada objeto te dice si le interesa mucho, poco o nada.',
+        'La ficha de cada objeto dice quién lo paga bien.',
+        'Si vendes mucho de lo mismo a la misma persona, ese día te pagará cada vez menos.',
+        'En los tratos grandes puedes regatear. La paciencia se acaba, pero nunca saldrás peor que con la primera oferta.',
+      ],
+      en: [
+        'Traders buy almost anything, but each trade pays according to what interests it: the blacksmith pays more for ore, the innkeeper more for food.',
+        'A coloured dot on each item tells you whether they want it a lot, a little or not at all.',
+        'Each item\'s description says who pays well for it.',
+        'Sell a lot of the same thing to the same person and they will pay less and less for it that day.',
+        'You can haggle over big deals. Patience runs out, but you will never end up worse off than with the first offer.',
+      ],
+    },
+    imagen: {
+      archivo: comercio,
+      alt: {
+        es: 'La ventana de comercio de un herrero: arriba, lo que vende; abajo, la bandeja con cuatro objetos marcados con puntos de color y lo que ofrece por ellos.',
+        en: 'A blacksmith\'s trading window: his wares at the top and, below, the tray with four items marked with coloured dots and his offer for them.',
+      },
+    },
+  },
+  {
+    id: 'lugares-nuevos',
+    fecha: '2026-12-25',
+    titulo: { es: 'Siete lugares nuevos que explorar', en: 'Seven new places to explore' },
+    resumen: {
+      es: 'De una madriguera de goblins a un nido de dragón: siete tipos de lugares repartidos por los seis primeros anillos.',
+      en: 'From a goblin burrow to a dragon nest: seven kinds of places spread across the first six rings.',
+    },
+    puntos: {
+      es: [
+        'Madriguera goblin: túneles llenos de trampas que puedes desarmar o volver contra sus dueños, y prisioneros que liberar.',
+        'Santuarios de los elementos: hay nueve distintos, son cortos y te ponen a prueba con hielo que resbala, viento, braseros o rayos.',
+        'Gruta de contrabandistas: la marea sube y baja, y con ella se abren y se cierran los caminos.',
+        'Arboleda de los espíritus: un claro enfermo en el que a los animales se los cura, no se los mata.',
+        'Biblioteca sellada de Lūnmián: sus puertas se abren trazando el carácter correcto.',
+        'Grieta del Abismo: una bajada de calor asfixiante, con ríos de magma.',
+        'Nido de dragón: muy raro, en lo alto de las montañas. Cuidado con el viento.',
+      ],
+      en: [
+        'Goblin burrow: tunnels full of traps you can disarm or turn against their owners, and prisoners to free.',
+        'Shrines of the elements: nine different ones, all short, that test you with slippery ice, wind, braziers or lightning.',
+        'Smugglers\' grotto: the tide rises and falls, opening and closing the paths as it goes.',
+        'Grove of the spirits: a sick clearing where animals are healed, not killed.',
+        'Sealed library of Lūnmián: its doors open when you trace the right character.',
+        'Rift of the Abyss: a descent through stifling heat, with rivers of magma.',
+        'Dragon nest: very rare, high in the mountains. Mind the wind.',
+      ],
+    },
+    imagen: {
+      archivo: nido,
+      alt: {
+        es: 'Un personaje frente a un gran nido de ramas y huesos con tres huevos rojos, rodeado de columnas de roca.',
+        en: 'A character in front of a large nest of branches and bones with three red eggs, surrounded by pillars of rock.',
+      },
+    },
+  },
+  {
+    id: 'fiestas-y-aspectos',
+    fecha: '2026-12-25',
+    titulo: { es: 'Fiestas de temporada y aspectos nuevos', en: 'Seasonal festivals and new looks' },
+    resumen: {
+      es: 'Cuatro fiestas al año, según la fecha real, y una colección de aspectos que comparten todos tus personajes.',
+      en: 'Four festivals a year, following the real calendar, and a collection of looks shared by all your characters.',
+    },
+    puntos: {
+      es: [
+        'Fiesta de la Larga Noche, del 15 de diciembre al 6 de enero: una gran hoguera entre todos y regalos bajo el abeto.',
+        'Festival de la Siembra, en primavera: nidos de colores escondidos y flores para la plaza.',
+        'Feria del Sol, en verano: peces de feria y regatas en los puertos.',
+        'Noche de los Faroles, en otoño: calabazas talladas, caminos por encender y lucecitas perdidas.',
+        'Las fichas que ganas no caducan y los premios vuelven cada año, así que no hay prisa.',
+        'En la ventana Apariencia eliges cómo se ven tu armadura, tus armas, tus herramientas y lo que llevas a la espalda. Solo cambia el aspecto.',
+        'Ocho gestos para hacer en compañía o a solas, como bailar, aplaudir, sentarte o tocar la flauta.',
+        'Por ahora los aspectos se ganan sobre todo en las fiestas. Cómo conseguir los demás está en desarrollo.',
+      ],
+      en: [
+        'Long Night Feast, from 15 December to 6 January: a great bonfire everyone helps to build, and presents under the fir tree.',
+        'Sowing Festival, in spring: hidden colourful nests and flowers for the square.',
+        'Sun Fair, in summer: fair fish and regattas in the harbours.',
+        'Night of Lanterns, in autumn: carved pumpkins, paths to light and little lost lights.',
+        'The tokens you earn never expire and the rewards return every year, so there is no rush.',
+        'In the Appearance window you choose how your armour, weapons, tools and back item look. Only the look changes.',
+        'Eight gestures for company or solitude, such as dancing, clapping, sitting down or playing the flute.',
+        'For now, looks are mostly earned at the festivals. Ways to get the rest are in development.',
+      ],
+    },
+    imagen: {
+      archivo: fiesta,
+      alt: {
+        es: 'De noche, un personaje junto a la gran hoguera encendida en la plaza de un pueblo, con bancos y un farol.',
+        en: 'At night, a character by the great bonfire burning in a village square, with benches and a lamp post.',
+      },
+    },
+  },
   {
     id: 'pesca',
     fecha: '2026-12-25',

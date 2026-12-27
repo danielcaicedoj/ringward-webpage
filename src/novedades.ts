@@ -18,6 +18,7 @@ import fiesta from './imagenes/fiesta-larga-noche.png';
 import comercio from './imagenes/comercio-ofertas.png';
 import nido from './imagenes/nido-de-dragon.png';
 import velas from './imagenes/barco-velas-negras.png';
+import campamento from './imagenes/campamento-sin-tierra.png';
 import type { Idioma } from './textos';
 
 export interface Novedad {
@@ -30,6 +31,88 @@ export interface Novedad {
 }
 
 export const NOVEDADES: Novedad[] = [
+  {
+    id: 'acto-3',
+    fecha: '2026-12-27',
+    titulo: { es: 'Acto 3: El reino sin tierra', en: 'Act 3: The Landless Kingdom' },
+    resumen: {
+      es: 'La campaña continúa en el Imperio de Velmora y en el anillo 3, con 18 misiones nuevas y dos caminos entre los que elegir.',
+      en: 'The campaign continues in the Empire of Velmora and in ring 3, with 18 new quests and two paths to choose between.',
+    },
+    puntos: {
+      es: [
+        'El pan está cada vez más caro, hay motines en la capital y los caminos se llenan de gente sin tierra.',
+        'En un bosque del Imperio crece un campamento. Lo dirige Edda Ostre, la Reina de los Sin Tierra, y en la corte ya se habla de ella.',
+        'Separa un motín sin matar a nadie: aquí la gente se rinde antes de caer.',
+        'Aguanta un minuto en pie frente a la Primera Espada, la campeona del Imperio.',
+        'Cierra una grieta antes de que lo que sale de ella llegue a las tiendas.',
+        'Lo que decides por el camino se recuerda. Al final eliges uno de dos caminos, cada uno con sus propias misiones y su propio final.',
+      ],
+      en: [
+        'Bread keeps getting dearer, there are riots in the capital and the roads are filling with people who have no land.',
+        'In a forest of the Empire, a camp is growing. It is led by Edda Ostre, the Queen of the Landless, and the court is already talking about her.',
+        'Break up a riot without killing anyone: here, people surrender before they fall.',
+        'Stay on your feet for one minute against the First Sword, champion of the Empire.',
+        'Close a rift before what comes out of it reaches the tents.',
+        'What you decide along the way is remembered. In the end you choose one of two paths, each with its own quests and its own ending.',
+      ],
+    },
+    imagen: {
+      archivo: campamento,
+      alt: {
+        es: 'Un personaje llega a un campamento de gente sin tierra: una tienda verde, una hoguera y varios vecinos alrededor.',
+        en: 'A character arrives at a camp of landless people: a green tent, a campfire and several folk around it.',
+      },
+    },
+  },
+  {
+    id: 'espadas-dobles',
+    fecha: '2026-12-27',
+    titulo: { es: 'Una espada en cada mano', en: 'A sword in each hand' },
+    resumen: {
+      es: 'Ponte dos espadas y pelearás de otra manera: más rápido, sin escudo y con habilidades propias.',
+      en: 'Equip two swords and you will fight in a different way: faster, with no shield and with abilities of your own.',
+    },
+    puntos: {
+      es: [
+        'Vale cualquier pareja de espadas, aunque sean de metales distintos: cada golpe usa la suya.',
+        'Un combo de cuatro pasos: derecha, izquierda, las dos en aspa y un giro.',
+        'Sin escudo también te defiendes: cruza las dos hojas para parar los golpes.',
+        'Cuatro habilidades nuevas: Corte en X, Vendaval de acero, Danza de filos y Ritmo doble.',
+        'Tienen su propia experticia, que mejora cuanto más las usas.',
+        'Al guardarlas, van cruzadas a la espalda. A caballo se pelea solo con la derecha.',
+      ],
+      en: [
+        'Any pair of swords will do, even of different metals: each blow uses its own blade.',
+        'A four-step combo: right, left, both crossed and a spin.',
+        'You can defend yourself without a shield: cross both blades to parry.',
+        'Four new abilities: X Slash, Steel Gale, Blade Dance and Double Rhythm.',
+        'They have their own expertise, which improves the more you use them.',
+        'When sheathed, they sit crossed on your back. On horseback you fight with the right one only.',
+      ],
+    },
+  },
+  {
+    id: 'tamano-del-texto',
+    fecha: '2026-12-27',
+    titulo: { es: 'Elige el tamaño del texto', en: 'Choose your text size' },
+    resumen: {
+      es: 'Si te costaba leer los mensajes, ahora puedes agrandar las letras sin cambiar el resto de la pantalla.',
+      en: 'If the messages were hard to read, you can now make the text larger without changing the rest of the screen.',
+    },
+    puntos: {
+      es: [
+        'Cuatro tamaños, en Opciones > Interfaz: 80, 100, 125 y 150 %.',
+        'Cambia los mensajes, el chat, los diálogos, los nombres y la misión que sigues. Dentro de las ventanas crece algo menos, para que todo quepa.',
+        'Los nombres, los niveles y la misión ya se ven más grandes desde el principio.',
+      ],
+      en: [
+        'Four sizes, under Options > Interface: 80, 100, 125 and 150%.',
+        'It changes messages, chat, dialogue, names and the quest you are following. Inside windows it grows a little less, so that everything fits.',
+        'Names, levels and the quest are already larger by default.',
+      ],
+    },
+  },
   {
     id: 'facciones-malvadas',
     fecha: '2026-12-25',

@@ -3,6 +3,7 @@
 import '../tema/tema.css';
 import './web.css';
 import logo from '../imagenes/logo.png?url';
+import tabernaOg from '../imagenes/taberna_og.jpg?url';
 import { enlace } from '../textos';
 
 interface Props {
@@ -25,7 +26,9 @@ const { titulo, descripcion, indexar = true } = Astro.props;
     <link rel="icon" type="image/png" href={enlace('icono.png')} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
-    <meta property="og:image" content={new URL(enlace('compartir.jpg'), Astro.site).href} />
+    <meta property="og:image" content={new URL(tabernaOg, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL(tabernaOg, Astro.site).href} />
   </head>
   <body>
     <main id="contenido" class="sola" style="margin: 0; max-width: none">

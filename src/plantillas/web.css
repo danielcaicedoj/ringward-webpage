@@ -29,18 +29,34 @@ main:focus { outline: none; }
 
 /* captura del juego con el logo encima */
 .paisaje { position: relative; height: 17rem; overflow: hidden; background: #2a62d8; }
-.paisaje--alto { height: clamp(24rem, 62vh, 36rem); }
 .paisaje-foto { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
 .logo { position: absolute; left: 0; right: 0; top: 2.5rem; margin: 0 auto; width: max-content; line-height: 0; }
 .logo img { max-width: calc(100vw - 1rem); }
-.paisaje--alto .logo { top: clamp(2rem, 9vh, 5rem); }
+
+/* portada: la taberna a todo el ancho; el texto cabe a la izquierda de los personajes, que empiezan en el 32 % */
+.portada { position: relative; overflow: hidden; background: var(--fondo-oscuro); }
+.portada-foto { display: block; width: 100%; height: min(42.85vw, 78vh); object-fit: cover; object-position: 100% 60%; }
+.portada::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 7 12 / .82), rgb(10 7 12 / .78) 14%, rgb(10 7 12 / .66) 24%, rgb(10 7 12 / .46) 32%, rgb(10 7 12 / .18) 39%, transparent 45%); }
+.portada-texto { position: absolute; z-index: 1; left: 4vw; top: 0; bottom: 0; width: 27vw; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.25rem; }
+.portada-texto h1 { margin: 0; line-height: 0; }
+.portada-texto h1 img { width: 324px; max-width: 100%; height: auto; }
+.portada-texto .frase { margin: 0; font: 1.75rem/1.15 var(--fuente-titulo); color: #fff; text-shadow: 0 2px 0 #0a070c, 0 0 8px #0a070c; text-wrap: balance; }
+.portada + main { margin-top: 1.5rem; }
+@media (min-width: 112rem) {
+  .portada-texto h1 img { width: 486px; }
+  .portada-texto .frase { font-size: 2.25rem; }
+}
+@media (max-width: 62rem) {
+  .portada-foto { height: auto; aspect-ratio: 16 / 9; max-height: 70vh; object-position: 51% 60%; }
+  .portada::after { display: none; }
+  .portada-texto { position: relative; left: 0; width: 100%; margin-top: -5rem; padding: 5rem 1rem .5rem; align-items: center; text-align: center; gap: 1rem; background: linear-gradient(transparent, var(--fondo-oscuro) 5rem); }
+}
+/* en el móvil caben justos los cuatro: van del 27 % al 74 % del ancho de la imagen */
 @media (max-width: 45rem) {
-  .paisaje--alto .logo img { width: 324px; }
+  .portada-foto { aspect-ratio: 9 / 8; }
 }
 
-/* portada */
 .presentacion { max-width: 44rem; margin: 0 auto 3rem; text-align: center; }
-.presentacion .frase { font: 2rem/1.15 var(--fuente-titulo); color: var(--dorado); text-wrap: balance; margin-bottom: .75rem; }
 .presentacion p:last-child { margin: 0; }
 .presentacion .etiqueta { margin-right: .5rem; }
 .indice { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }

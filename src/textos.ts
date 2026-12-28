@@ -27,7 +27,7 @@ interface Textos {
   volver: string;
   rssTexto: string;
   rssTitulo: string;
-  altPortada: string;
+  altTaberna: string;
   licenciaFuente: string;
   noEncontrada: { titulo: string; texto: string; boton: string };
   seccion: Record<Seccion, TextosSeccion>;
@@ -54,7 +54,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
     volver: 'Volver al inicio',
     rssTexto: 'Seguir las novedades por RSS',
     rssTitulo: 'Novedades de Ringward',
-    altPortada: 'Un río cruza una pradera de bloques, con árboles, casas de tejado rojo y un castillo al fondo.',
+    altTaberna: 'Cuatro aventureros hechos de bloques brindan con jarras en una taberna, junto a la chimenea: una figura rubia de orejas puntiagudas, un caballero con armadura, un orco y un goblin.',
     licenciaFuente: 'Licencia de la letra Jersey (SIL OFL 1.1)',
     noEncontrada: { titulo: 'Esta página no existe', texto: 'Puede que la dirección esté mal escrita o que la página haya cambiado de sitio.', boton: 'Ir al inicio' },
     seccion: {
@@ -87,7 +87,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
     volver: 'Back to home',
     rssTexto: 'Follow the news by RSS',
     rssTitulo: 'Ringward news',
-    altPortada: 'A river crosses a meadow made of blocks, with trees, red-roofed houses and a castle in the distance.',
+    altTaberna: 'Four adventurers made of blocks raise their mugs in a tavern, by the fireplace: a blond figure with pointed ears, a knight in armour, an orc and a goblin.',
     licenciaFuente: 'Jersey font licence (SIL OFL 1.1)',
     noEncontrada: { titulo: 'This page does not exist', texto: 'The address may be misspelled, or the page may have moved.', boton: 'Go to home' },
     seccion: {

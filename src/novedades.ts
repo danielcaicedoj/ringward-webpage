@@ -19,6 +19,11 @@ import comercio from './imagenes/comercio-ofertas.png';
 import nido from './imagenes/nido-de-dragon.png';
 import velas from './imagenes/barco-velas-negras.png';
 import campamento from './imagenes/campamento-sin-tierra.png';
+import contornos from './imagenes/contornos-rareza.png';
+import menas from './imagenes/menas-nuevas.png';
+import gemas from './imagenes/gemas-talladas.png';
+import cuba from './imagenes/cuba-de-vino.png';
+import vasijas from './imagenes/vasijas-rompibles.png';
 import type { Idioma } from './textos';
 
 export interface Novedad {
@@ -32,12 +37,170 @@ export interface Novedad {
 
 export const NOVEDADES: Novedad[] = [
   {
+    id: 'contornos-y-nombres',
+    fecha: '2026-12-27',
+    titulo: { es: 'Encuentra las cosas de un vistazo', en: 'Find things at a glance' },
+    resumen: {
+      es: 'Lo útil salta a la vista, y con Alt aparece el nombre de todo lo que tienes cerca.',
+      en: 'Anything you can pick up or use now stands out, and holding Alt shows the name of everything nearby.',
+    },
+    puntos: {
+      es: [
+        'Cada objeto caído se rodea de una línea fina, con el color que marca su rareza.',
+        'Los cofres brillan un poco, y el color te dice cómo de buenos son.',
+        'Al apuntar a algo que puedes usar, se marca con un contorno claro.',
+        'Mantén Alt para ver los nombres de objetos, cofres, menas, plantas, estaciones y vecinos, estos con su oficio. Los letreros no se tapan entre sí.',
+        'La tecla se cambia en Opciones.',
+      ],
+      en: [
+        'Items on the ground have an outline in the colour of their rarity.',
+        'Chests glow slightly, and the colour tells you how good they are.',
+        'Point at something you can use and it gets a light outline.',
+        'Hold Alt to see the names of items, chests, ore, plants, stations and townsfolk, along with their trade. The labels never cover each other.',
+        'You can change the key in Options.',
+      ],
+    },
+    imagen: {
+      archivo: contornos,
+      alt: {
+        es: 'Cuatro cofres con contornos beige, azul, morado y dorado, y debajo seis objetos, cada uno con el contorno de su rareza.',
+        en: 'Four chests outlined in beige, blue, purple and gold, and below them six items, each outlined in the colour of its rarity.',
+      },
+    },
+  },
+  {
+    id: 'menas-nuevas',
+    fecha: '2026-12-27',
+    titulo: { es: 'Cada mineral, con su propia forma', en: 'Every ore has its own shape' },
+    resumen: {
+      es: 'Las menas son nuevas: ahora reconoces el mineral por la forma de la roca, no solo por el color.',
+      en: 'Ore deposits have been redone: you can now tell the ore by the shape of the rock, not just by its colour.',
+    },
+    puntos: {
+      es: [
+        'El carbón sale en capas negras, el cobre en bultos verdes, el hierro en bloques que chorrean óxido y el oro en una banda blanca con pepitas.',
+        'La roca toma el color de la piedra de cada bioma, y en las zonas verdes le crece musgo.',
+        'Hay tres variantes de cada mena.',
+        'Ya no hay vetas de gemas. Los cristales para tallarlas se consiguen, sobre todo, venciendo monstruos.',
+      ],
+      en: [
+        'Coal comes in black layers, copper in green lumps, iron in blocks streaked with rust, and gold in a white band studded with nuggets.',
+        'The rock takes on the colour of the stone in each biome, and moss grows on it in green areas.',
+        'Each ore comes in three variants.',
+        'Gem veins are gone. The crystals you need for cutting gems come mostly from defeating monsters.',
+      ],
+    },
+    imagen: {
+      archivo: menas,
+      alt: {
+        es: 'Nueve clases de roca, tres de cada una: con musgo, con capas negras, con bultos verdes, con vetas blancas, con óxido, con hilos plateados, con pepitas de oro, con granos pálidos y con columnas azules.',
+        en: 'Nine kinds of rock, three of each: mossy, with black layers, green lumps, white veins, rust, silver threads, gold nuggets, pale grains and blue columns.',
+      },
+    },
+  },
+  {
+    id: 'gemas-talladas',
+    fecha: '2026-12-27',
+    titulo: { es: 'Gemas talladas de verdad', en: 'Gems with a proper cut' },
+    resumen: {
+      es: 'Cada tipo de gema tiene su propia talla, y la ves igual en el suelo, en el inventario y en la mesa del joyero.',
+      en: 'Each type of gem has its own cut, and it looks the same on the ground, in your inventory and on the jeweller\'s table.',
+    },
+    puntos: {
+      es: [
+        'Una llama para el fuego, una gota para el agua, una hoja para la naturaleza... Se reconocen sin leer el nombre.',
+        'Cuanto mayor es la gema, más grande se ve en el suelo.',
+        'La calidad también se nota: las impuras son turbias y las perfectas dejan pasar la luz.',
+        'En la mesa de tallado, la gema gira mientras la preparas y destella al terminar.',
+      ],
+      en: [
+        'The fire gem is a flame, the water gem a drop, the nature gem a leaf... You can tell them apart without reading the name.',
+        'The bigger the gem, the larger it looks on the ground.',
+        'Quality shows too: impure gems are cloudy, and perfect ones let the light through.',
+        'At the cutting table, the gem turns as you prepare it and sparkles when it is done.',
+      ],
+    },
+    imagen: {
+      archivo: gemas,
+      alt: {
+        es: 'Doce gemas de formas y colores distintos: una gota azul, una llama roja, una hoja verde, una estrella dorada y otras.',
+        en: 'Twelve gems of different shapes and colours: a blue drop, a red flame, a green leaf, a golden star and others.',
+      },
+    },
+  },
+  {
+    id: 'bebidas',
+    fecha: '2026-12-27',
+    titulo: { es: 'Haz tu propio vino, y espera a que mejore', en: 'Make your own wine, and let it age' },
+    resumen: {
+      es: 'Fermenta, destila y envejece bebidas en tu casa o en tu isla. Con paciencia, valen mucho más.',
+      en: 'Ferment, distil and age drinks at home or on your island. With patience, they are worth far more.',
+    },
+    puntos: {
+      es: [
+        'Ocho bebidas que fermentan, como el vino, la cerveza, la sidra o el hidromiel, y un destilado de cada una.',
+        'Tanto en la cuba como en el alambique hay que tener buena mano: de tu minijuego depende lo buena que salga la bebida.',
+        'La fermentación tarda tres días de juego.',
+        'En el barril, la bebida pasa de joven a reposada, añeja y gran reserva. Las más ligeras no llegan tan lejos, y algunas maderas envejecen más deprisa.',
+        'Cinco formas de botella que valen para cualquier bebida.',
+        'Dos cultivos nuevos: la uva, que da varias cosechas, y la cebada.',
+      ],
+      en: [
+        'Eight fermented drinks, such as wine, beer, cider and mead, and a spirit distilled from each.',
+        'The vat and the alembic each have their own minigame, which decides the quality.',
+        'Fermenting takes three in-game days.',
+        'In the barrel, a drink goes from young to rested, aged and grand reserve. Lighter ones do not go that far, and some woods age faster.',
+        'Five bottle shapes, each of which can hold any drink.',
+        'Two new crops: grapes, which give several harvests, and barley.',
+      ],
+    },
+    imagen: {
+      archivo: cuba,
+      alt: {
+        es: 'El minijuego de la cuba, en español: un barril de vino sobre el fuego y, al lado, una barra de temperatura con la zona verde que hay que mantener.',
+        en: 'The vat minigame, shown in Spanish: a barrel of wine over a fire and, next to it, a temperature bar with the green zone you have to stay in.',
+      },
+    },
+  },
+  {
+    id: 'rompibles',
+    fecha: '2026-12-27',
+    titulo: { es: 'Rompe, pica y mira detrás', en: 'Smash it, dig it, look behind it' },
+    resumen: {
+      es: 'Las mazmorras están más llenas: hay vasijas que romper, rocas que picar y puertas distintas según quién las construyó.',
+      en: 'Dungeons are fuller now: there are pots to smash, rocks to dig through and doors that differ depending on who built them.',
+    },
+    puntos: {
+      es: [
+        'Vasijas, urnas, cajas y barriles se rompen con uno o dos golpes. A veces sueltan monedas, comida, una poción o, con mucha suerte, un cristal.',
+        'Cuidado: en alguna urna vive algo.',
+        'Los derrumbes y los muros agrietados se abren con un pico, y pueden esconder un paso.',
+        'Cada cultura tiene sus puertas y sus adornos, y algunas inscripciones se pueden leer.',
+        'En compañía, todos ven la misma vasija hecha pedazos.',
+      ],
+      en: [
+        'Pots, urns, crates and barrels break in one or two hits. Sometimes they drop coins, food, a potion or, if you are very lucky, a crystal.',
+        'Careful: something lives in a few of those urns.',
+        'Cave-ins and cracked walls can be opened with a pickaxe, and may hide a passage.',
+        'Each culture has its own doors and decorations, and some inscriptions can be read.',
+        'When you play with friends, what one of you breaks is broken for everyone.',
+      ],
+    },
+    imagen: {
+      archivo: vasijas,
+      alt: {
+        es: 'Doce recipientes que se rompen: vasijas de barro y de piedra, jarrones blancos y azules, dos barriles y dos cajas.',
+        en: 'Twelve breakable containers: clay and stone pots, blue and white vases, two barrels and two crates.',
+      },
+    },
+  },
+  {
     id: 'acto-3',
     fecha: '2026-12-27',
     titulo: { es: 'Acto 3: El reino sin tierra', en: 'Act 3: The Landless Kingdom' },
     resumen: {
-      es: 'La campaña continúa en el Imperio de Velmora y en el anillo 3, con 18 misiones nuevas y dos caminos entre los que elegir.',
-      en: 'The campaign continues in the Empire of Velmora and in ring 3, with 18 new quests and two paths to choose between.',
+      es: 'La campaña continúa en el Imperio de Velmora y en el anillo 3, con 16 misiones por partida y dos caminos entre los que elegir.',
+      en: 'The campaign continues in the Empire of Velmora and in ring 3, with 16 quests per playthrough and two paths to choose between.',
     },
     puntos: {
       es: [

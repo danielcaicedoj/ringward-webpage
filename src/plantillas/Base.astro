@@ -3,9 +3,6 @@ import '../tema/tema.css';
 import './web.css';
 import jersey15 from '../tema/fuentes/jersey15.woff2?url';
 import logo from '../imagenes/logo.png?url';
-import portada768 from '../imagenes/portada-768.webp?url';
-import portada1280 from '../imagenes/portada-1280.webp?url';
-import portada1920 from '../imagenes/portada-1920.webp?url';
 import taberna960 from '../imagenes/taberna_960.webp?url';
 import taberna1600 from '../imagenes/taberna_1600.webp?url';
 import taberna2560 from '../imagenes/taberna_2560.webp?url';
@@ -90,16 +87,6 @@ const canonica = completa(enlacePagina(idioma, pagina));
         </div>
       ) : (
         <div class="paisaje">
-          <img
-            class="paisaje-foto"
-            src={portada1280}
-            srcset={`${portada768} 768w, ${portada1280} 1280w, ${portada1920} 1920w`}
-            sizes="(max-width: 700px) 180vw, 100vw"
-            width="1280"
-            height="661"
-            alt=""
-            fetchpriority="high"
-          />
           <a class="logo" href={enlacePagina(idioma, 'inicio')}>
             <img class="pixel" src={logo} width="324" height="102" alt={`Ringward: First Ring. ${t.inicio.menu}`} />
           </a>

@@ -27,9 +27,9 @@ main:focus { outline: none; }
   .menu-movil { display: block; }
 }
 
-/* captura del juego con el logo encima */
-.paisaje { position: relative; height: 17rem; overflow: hidden; background: #2a62d8; }
-.paisaje-foto { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+/* la roca de las pantallas de carga (baldosa de 16 px a x4, siempre entero) con su viñeta, y el logo encima */
+.paisaje { position: relative; height: 17rem; overflow: hidden; background: #403c4f url("../imagenes/baldosa_carga.png") 0 0 / 64px 64px repeat; image-rendering: pixelated; }
+.paisaje::before { content: ""; position: absolute; inset: 0; background: radial-gradient(farthest-corner, rgb(5 5 13 / 0), rgb(5 5 13 / .08) 50%, rgb(5 5 13 / .6)); }
 .logo { position: absolute; left: 0; right: 0; top: 2.5rem; margin: 0 auto; width: max-content; line-height: 0; }
 .logo img { max-width: calc(100vw - 1rem); }
 

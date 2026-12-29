@@ -14,18 +14,22 @@ export type Bloque =
   | { t: 'cita'; x: Txt; de: Celda }
   | { t: 'ficha'; x: readonly (readonly [Celda, Celda])[] }
   | { t: 'tabla'; titulo: Txt; cab: readonly Celda[]; filas: readonly (readonly Celda[])[] }
+  | { t: 'diccionario'; lengua: string; x: Txt }
   | { t: 'img'; src: ImageMetadata; alt: Txt };
 
 export interface Articulo {
   /** Dirección en cada idioma, sin la sección. */
   ruta: Txt;
-  titulo: Txt;
+  titulo: Celda;
   resumen: Txt;
   escudo?: { src: ImageMetadata; alt: Txt };
   /** Color del pueblo en el juego: pinta el filo del título. */
   color?: string;
   bloques: readonly Bloque[];
 }
+
+/** Aquí, y no en lenguas.ts, porque también enlazan a ella los bloques. */
+export const RUTA_DICCIONARIO: Txt = ['diccionario', 'dictionary'];
 
 export const h = (es: string, en: string): Bloque => ({ t: 'h', x: [es, en] });
 export const p = (es: string, en: string): Bloque => ({ t: 'p', x: [es, en] });

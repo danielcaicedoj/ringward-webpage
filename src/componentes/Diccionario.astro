@@ -1,2 +1,85 @@
 ---
+// El diccionario de todas las lenguas. Los datos los saca del juego un script y ya vienen filtrados.
+// Sin JavaScript se ve la tabla entera, un cuerpo por lengua; con él aparecen el buscador y el filtro.
+import datos from '../datos/diccionario.json';
+import { NOMBRES_LENGUAS } from '../contenido/lenguas';
+import type { Idioma } from '../textos';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const n = idioma === 'es' ? 0 : 1;
+const T = [
+  { busca: 'Buscar una palabra', lengua: 'Lengua', todas: 'Todas las lenguas', palabra: 'Palabra', significa: 'Significado', clase: 'Clase', literal: 'Al pie de la letra', palabras: 'palabras', nada: 'Ninguna palabra coincide. Prueba con otra o cambia de lengua.' },
+  { busca: 'Search for a word', lengua: 'Language', todas: 'All languages', palabra: 'Word', significa: 'Meaning', clase: 'Kind', literal: 'Word for word', palabras: 'words', nada: 'No word matches. Try another one or change the language.' },
+][n];
+const lenguas = Object.entries(NOMBRES_LENGUAS).map(([id, nombre]) => ({
+  id,
+  nombre,
+  entradas: datos.entradas
+    .filter((e) => e[0] === id)
+    .map((e) => ({ palabra: e[1] as string, significa: e[2 + n] as string, clase: datos.clases[e[4] as number][n], literal: e[5 + n] as string }))
+    .sort((a, b) => a.significa.replace(/^[¡¿]/, '').localeCompare(b.significa.replace(/^[¡¿]/, ''), idioma)),
+}));
 ---
+
+<form class="buscador" id="buscador" role="search" hidden>
+  <label>{T.busca}<input class="casilla" id="busca" type="search" autocomplete="off" spellcheck="false" /></label>
+  <label>
+    {T.lengua}
+    <select id="lengua">
+      <option value="">{T.todas}</option>
+      {lenguas.map((l) => <option value={l.id}>{l.nombre}</option>)}
+    </select>
+  </label>
+</form>
+<p id="cuenta" role="status" data-palabras={T.palabras} data-nada={T.nada}>{datos.entradas.length} {T.palabras}</p>
+<div class="tabla" tabindex="0" role="region" aria-label={idioma === 'es' ? 'Diccionario' : 'Dictionary'}>
+  <table class="diccionario" id="diccionario">
+    <thead><tr><th scope="col">{T.palabra}</th><th scope="col">{T.significa}</th><th scope="col">{T.clase}</th><th scope="col">{T.literal}</th></tr></thead>
+    {
+      lenguas.map((l) => (
+        <tbody id={l.id}>
+          <tr class="lengua"><th scope="rowgroup" colspan="4">{l.nombre}</th></tr>
+          {l.entradas.map((e) => (
+            <tr><td lang="art">{e.palabra}</td><td>{e.significa}</td><td>{e.clase}</td><td>{e.literal && `«${e.literal}»`}</td></tr>
+          ))}
+        </tbody>
+      ))
+    }
+  </table>
+</div>
+
+<script is:inline>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    // Se busca sin tildes ni signos: «saner» encuentra «Sānēr».
+    const llana = (t) => t.normalize('NFD').replace(/[̀-ͯʿ’']/g, '').toLowerCase();
+    const cuerpos = [...$('diccionario').tBodies].map((c) => ({ c, filas: [...c.rows].slice(1).map((f) => [f, llana([...f.cells].map((x) => x.textContent).join(' '))]) }));
+    const filtrar = () => {
+      const q = llana($('busca').value.trim());
+      const lengua = $('lengua').value;
+      let total = 0;
+      for (const { c, filas } of cuerpos) {
+        let ve = 0;
+        for (const [f, t] of filas) if (!(f.hidden = !t.includes(q))) ve++;
+        c.hidden = !ve || (lengua && c.id !== lengua);
+        if (!c.hidden) total += ve;
+      }
+      const cuenta = $('cuenta');
+      cuenta.textContent = total ? `${total} ${cuenta.dataset.palabras}` : cuenta.dataset.nada;
+    };
+    const ancla = () => {
+      const id = location.hash.slice(1);
+      if (cuerpos.some(({ c }) => c.id === id)) [$('lengua').value, $('busca').value] = [id, ''];
+      filtrar();
+    };
+    $('buscador').hidden = false;
+    $('buscador').addEventListener('submit', (e) => e.preventDefault());
+    $('busca').addEventListener('input', filtrar);
+    $('lengua').addEventListener('change', filtrar);
+    addEventListener('hashchange', ancla);
+    ancla();
+  })();
+</script>

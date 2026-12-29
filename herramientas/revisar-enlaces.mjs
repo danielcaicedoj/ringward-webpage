@@ -59,7 +59,8 @@ for (const f of paginas) {
   if (!/<title>[^<]+<\/title>/.test(h)) errores.push(`${f}: sin título`);
   if (!/name="description" content="[^"]+"/.test(h)) errores.push(`${f}: sin descripción`);
   if ((h.match(/<h1[\s>]/g) ?? []).length !== 1) errores.push(`${f}: tiene que haber un solo h1`);
-  if (/<script/.test(h)) errores.push(`${f}: lleva JavaScript`);
+  // El buscador del diccionario es lo único que usa JavaScript; sin él, la tabla se ve entera.
+  if (/<script/.test(h) && !/[\\/](?:diccionario|dictionary)[\\/]index\.html$/.test(f)) errores.push(`${f}: lleva JavaScript`);
   for (const [img] of h.matchAll(/<img[^>]*>/g)) if (!/\salt[=\s>]/.test(img) || !/\swidth=/.test(img) || !/\sheight=/.test(img)) errores.push(`${f}: imagen sin alt o sin medidas`);
   if (/[\\/](es|en)[\\/]/.test(f) && (h.match(/hreflang="(es|en)" href="https/g) ?? []).length !== 2) errores.push(`${f}: falta su versión en el otro idioma`);
 }

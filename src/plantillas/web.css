@@ -121,3 +121,5 @@ main:focus { outline: none; }
 .sola { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: 2rem; padding: 1.5rem; text-align: center; }
 .sola .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; width: 100%; max-width: 46rem; }
 .sola h1, .sola h2 { font-size: 2rem; }
+.diccionario .lengua th { background: var(--negro); font-size: 1.5rem; }
+.diccionario td:first-child { color: var(--dorado); }

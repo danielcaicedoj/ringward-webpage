@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../../plantillas/Base.astro';
 import { NOVEDADES } from '../../novedades';
+import { ARTICULOS } from '../../contenido';
+import { en, enlaceArticulo } from '../../contenido/tipos';
 import { IDIOMAS, SECCIONES, TEXTOS, enlace, enlacePagina, type Idioma, type Seccion } from '../../textos';
 
 export const getStaticPaths = () =>
@@ -13,14 +15,33 @@ const { clave } = Astro.props as { clave: Seccion };
 const t = TEXTOS[idioma];
 const s = t.seccion[clave];
 const entradas = clave === 'novedades' ? NOVEDADES : [];
+const grupos = ARTICULOS[clave] ?? [];
+const vacia = clave !== 'acerca' && entradas.length === 0 && grupos.length === 0;
 const dia = (f: string) => new Date(f).toLocaleDateString(idioma, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Base idioma={idioma} pagina={clave}>
   <article class="seccion ventana">
     <h1>{s.titulo}</h1>
-    {entradas.length === 0 && <p><span class="etiqueta etiqueta--medias">{t.preparacion}</span></p>}
-    <p>{s.resumen} {entradas.length === 0 && t.preparacionTexto}</p>
+    {vacia && <p><span class="etiqueta etiqueta--medias">{t.preparacion}</span></p>}
+    {clave !== 'acerca' && <p>{s.resumen} {vacia && t.preparacionTexto}</p>}
+    {
+      grupos.map((g) => (
+        <>
+          {g.titulo && <h2>{en(g.titulo, idioma)}</h2>}
+          <ul class="indice">
+            {g.articulos.map((a) => (
+              <li>
+                <a class="tarjeta" href={enlaceArticulo(idioma, clave, a)}>
+                  <strong>{en(a.titulo, idioma)}</strong>
+                  {en(a.resumen, idioma)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
     {
       entradas.map((n) => (
         <section id={n.id}>
@@ -36,10 +57,9 @@ const dia = (f: string) => new Date(f).toLocaleDateString(idioma, { day: 'numeri
         </section>
       ))
     }
-    {clave === 'acerca' && <p><a href={enlace('licencias/jersey-ofl.txt')}>{t.licenciaFuente}</a></p>}
-    <p class="acciones">
+    {clave !== 'acerca' && <p class="acciones">
       <a class="boton" href={enlacePagina(idioma, 'inicio')}>{t.volver}</a>
       {clave === 'novedades' && <a href={enlace(`${idioma}/rss.xml`)}>{t.rssTexto}</a>}
-    </p>
+    </p>}
   </article>
 </Base>

@@ -1,0 +1,57 @@
+---
+// Pinta los bloques de una página de Mundo, Lenguas o Guía.
+import { Image } from 'astro:assets';
+import { en, marcas, type Bloque, type Celda } from '../contenido/tipos';
+import type { Idioma } from '../textos';
+
+interface Props {
+  idioma: Idioma;
+  bloques: readonly Bloque[];
+}
+const { idioma, bloques } = Astro.props;
+const m = (x: Celda) => marcas(en(x, idioma));
+---
+
+{
+  bloques.map((b) => {
+    switch (b.t) {
+      case 'h':
+        return <h2 set:html={m(b.x)} />;
+      case 'p':
+        return <p set:html={m(b.x)} />;
+      case 'lista':
+        return <ul>{b.x.map((x) => <li set:html={m(x)} />)}</ul>;
+      case 'pasos':
+        return <ol>{b.x.map((x) => <li set:html={m(x)} />)}</ol>;
+      case 'cita':
+        return (
+          <figure class="cita">
+            <blockquote set:html={m(b.x)} />
+            <figcaption set:html={m(b.de)} />
+          </figure>
+        );
+      case 'ficha':
+        return (
+          <dl class="ficha">
+            {b.x.map(([k, v]) => (
+              <div>
+                <dt set:html={m(k)} />
+                <dd set:html={m(v)} />
+              </div>
+            ))}
+          </dl>
+        );
+      case 'tabla':
+        return (
+          <div class="tabla" tabindex="0" role="region" aria-label={en(b.titulo, idioma)}>
+            <table>
+              <thead><tr>{b.cab.map((x) => <th scope="col" set:html={m(x)} />)}</tr></thead>
+              <tbody>{b.filas.map((f) => <tr>{f.map((x) => <td set:html={m(x)} />)}</tr>)}</tbody>
+            </table>
+          </div>
+        );
+      case 'img':
+        return <Image class="foto" src={b.src} alt={en(b.alt, idioma)} width={Math.min(693, b.src.width)} loading="lazy" />;
+    }
+  })
+}

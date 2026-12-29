@@ -31,6 +31,9 @@ interface Textos {
   preparacion: string;
   preparacionTexto: string;
   volver: string;
+  anterior: string;
+  siguiente: string;
+  todas: string;
   rssTexto: string;
   rssTitulo: string;
   altTaberna: string;
@@ -74,6 +77,9 @@ export const TEXTOS: Record<Idioma, Textos> = {
     preparacion: 'En preparación',
     preparacionTexto: 'Esta sección todavía está vacía.',
     volver: 'Volver al inicio',
+    anterior: 'Anterior',
+    siguiente: 'Siguiente',
+    todas: 'Ver toda la sección',
     rssTexto: 'Seguir las novedades por RSS',
     rssTitulo: 'Novedades de Ringward',
     altTaberna: 'Cuatro aventureros hechos de bloques brindan con jarras en una taberna, junto a la chimenea: una figura rubia de orejas puntiagudas, un caballero con armadura, un orco y un goblin.',
@@ -106,11 +112,11 @@ export const TEXTOS: Record<Idioma, Textos> = {
     seccion: {
       juego: { ruta: 'juego', menu: 'El juego', titulo: 'El juego', resumen: 'Qué es Ringward, cómo se juega y capturas.', descripcion: 'Qué es Ringward: First Ring y cómo se juega. Sección en preparación.' },
       novedades: { ruta: 'novedades', menu: 'Novedades', titulo: 'Novedades', resumen: 'El diario de desarrollo, versión a versión.', descripcion: 'El diario de desarrollo de Ringward: First Ring, versión a versión.' },
-      mundo: { ruta: 'mundo', menu: 'El mundo', titulo: 'El mundo', resumen: 'Los anillos y los pueblos que los habitan: Velmora, Manbar, Grômgatt, Lūnmián y los Rúhai. En el centro está El Corazón: late, y nadie puede llegar a él.', descripcion: 'El mundo de Ringward: sus anillos y sus pueblos. Sección en preparación.' },
-      lenguas: { ruta: 'lenguas', menu: 'Lenguas', titulo: 'Lenguas', resumen: 'Quién habla cada lengua y cómo se escribe.', descripcion: 'Las lenguas del mundo de Ringward y sus alfabetos. Sección en preparación.' },
+      mundo: { ruta: 'mundo', menu: 'El mundo', titulo: 'El mundo', resumen: 'Un mundo de anillos, unos dentro de otros. Aquí tienes quién vive en ellos, quién manda y con quién conviene llevarse bien.', descripcion: 'El mundo de Ringward: sus civilizaciones, los pueblos de los reinos y las ciudades perdidas.' },
+      lenguas: { ruta: 'lenguas', menu: 'Lenguas', titulo: 'Lenguas', resumen: 'Seis lenguas inventadas para el juego: quién las habla, cómo suenan y cómo se forma un nombre.', descripcion: 'Las lenguas del mundo de Ringward: pronunciación, reglas básicas, frases útiles y un diccionario con buscador.' },
       libro: { ruta: 'libro', menu: 'El libro', titulo: 'El libro', resumen: 'Entre cicatrices y promesas, por capítulos.', descripcion: 'Entre cicatrices y promesas, el libro del mundo de Ringward. Sección en preparación.' },
-      guia: { ruta: 'guia', menu: 'Guía', titulo: 'Guía', resumen: 'Criaturas, objetos y recetas del juego.', descripcion: 'La guía de Ringward: First Ring: criaturas, objetos y recetas. Sección en preparación.' },
-      acerca: { ruta: 'acerca-de', menu: 'Acerca de', titulo: 'Acerca de', resumen: 'Quién hace el juego y los créditos.', descripcion: 'Quién hace Ringward: First Ring y los créditos. Sección en preparación.' },
+      guia: { ruta: 'guia', menu: 'Guía', titulo: 'Guía', resumen: 'Cómo se juega, paso a paso, en los dos primeros anillos.', descripcion: 'La guía de Ringward: First Ring: controles, combate, oficios, tu isla, pesca, comercio y más.' },
+      acerca: { ruta: 'acerca-de', menu: 'Acerca de', titulo: 'Acerca de', resumen: 'Sobre el juego.', descripcion: 'Acerca de Ringward: First Ring.' },
     },
   },
   en: {
@@ -131,6 +137,9 @@ export const TEXTOS: Record<Idioma, Textos> = {
     preparacion: 'In preparation',
     preparacionTexto: 'This section is still empty.',
     volver: 'Back to home',
+    anterior: 'Previous',
+    siguiente: 'Next',
+    todas: 'See the whole section',
     rssTexto: 'Follow the news by RSS',
     rssTitulo: 'Ringward news',
     altTaberna: 'Four adventurers made of blocks raise their mugs in a tavern, by the fireplace: a blond figure with pointed ears, a knight in armour, an orc and a goblin.',
@@ -163,11 +172,11 @@ export const TEXTOS: Record<Idioma, Textos> = {
     seccion: {
       juego: { ruta: 'game', menu: 'The game', titulo: 'The game', resumen: 'What Ringward is, how it plays, and screenshots.', descripcion: 'What Ringward: First Ring is and how it plays. Section in preparation.' },
       novedades: { ruta: 'news', menu: 'News', titulo: 'News', resumen: 'The development diary, version by version.', descripcion: 'The development diary of Ringward: First Ring, version by version.' },
-      mundo: { ruta: 'world', menu: 'The world', titulo: 'The world', resumen: 'The rings and the peoples who live in them: Velmora, Manbar, Grômgatt, Lūnmián and the Rúhai. At the centre lies The Heart: it beats, and no one can reach it.', descripcion: 'The world of Ringward: its rings and its peoples. Section in preparation.' },
-      lenguas: { ruta: 'languages', menu: 'Languages', titulo: 'Languages', resumen: 'Who speaks each language and how it is written.', descripcion: 'The languages of the world of Ringward and their alphabets. Section in preparation.' },
+      mundo: { ruta: 'world', menu: 'The world', titulo: 'The world', resumen: 'A world of rings, one inside another. Here is who lives in them, who rules, and who is worth keeping on your good side.', descripcion: 'The world of Ringward: its civilizations, the peoples of the realms and the lost cities.' },
+      lenguas: { ruta: 'languages', menu: 'Languages', titulo: 'Languages', resumen: 'Six languages invented for the game: who speaks them, how they sound and how a name is made.', descripcion: 'The languages of the world of Ringward: pronunciation, basic rules, useful phrases and a searchable dictionary.' },
       libro: { ruta: 'book', menu: 'The book', titulo: 'The book', resumen: 'Entre cicatrices y promesas, chapter by chapter.', descripcion: 'Entre cicatrices y promesas, the book set in the world of Ringward. Section in preparation.' },
-      guia: { ruta: 'guide', menu: 'Guide', titulo: 'Guide', resumen: 'Creatures, items and recipes from the game.', descripcion: 'The Ringward: First Ring guide: creatures, items and recipes. Section in preparation.' },
-      acerca: { ruta: 'about', menu: 'About', titulo: 'About', resumen: 'Who makes the game, and the credits.', descripcion: 'Who makes Ringward: First Ring, and the credits. Section in preparation.' },
+      guia: { ruta: 'guide', menu: 'Guide', titulo: 'Guide', resumen: 'How to play, step by step, in the first two rings.', descripcion: 'The Ringward: First Ring guide: controls, combat, trades, your island, fishing, trading and more.' },
+      acerca: { ruta: 'about', menu: 'About', titulo: 'About', resumen: 'About the game.', descripcion: 'About Ringward: First Ring.' },
     },
   },
 };

@@ -8,7 +8,8 @@ import taberna1600 from '../imagenes/taberna_1600.webp?url';
 import taberna2560 from '../imagenes/taberna_2560.webp?url';
 import tabernaOg from '../imagenes/taberna_og.jpg?url';
 import Menu from '../componentes/Menu.astro';
-import { IDIOMAS, TEXTOS, enlace, enlacePagina, otroIdioma, type Idioma, type Pagina } from '../textos';
+import Pie from '../componentes/Pie.astro';
+import { IDIOMAS, TEXTOS, absoluta, enlace, enlacePagina, esLegal, otroIdioma, type Idioma, type Pagina } from '../textos';
 
 interface Props {
   idioma: Idioma;
@@ -17,11 +18,13 @@ interface Props {
 const { idioma, pagina } = Astro.props;
 const t = TEXTOS[idioma];
 const esInicio = pagina === 'inicio';
-const titulo = esInicio ? t.inicio.titulo : `${t.seccion[pagina].titulo} · Ringward`;
-const descripcion = esInicio ? t.inicio.descripcion : t.seccion[pagina].descripcion;
+const datos = pagina === 'inicio' ? t.inicio : esLegal(pagina) ? t.legal[pagina] : t.seccion[pagina];
+const titulo = esInicio ? datos.titulo : `${datos.titulo} · Ringward`;
+const descripcion = datos.descripcion;
 const otro = otroIdioma(idioma);
-const completa = (ruta: string) => new URL(ruta, Astro.site).href;
-const canonica = completa(enlacePagina(idioma, pagina));
+const canonica = absoluta(enlacePagina(idioma, pagina));
+// Para quien no lee ninguno de los dos idiomas: la página de elegir, el original de los textos legales o la versión inglesa.
+const porDefecto = absoluta(esInicio ? enlace('') : enlacePagina(esLegal(pagina) ? 'es' : 'en', pagina));
 ---
 
 <!doctype html>
@@ -33,8 +36,8 @@ const canonica = completa(enlacePagina(idioma, pagina));
     <meta name="description" content={descripcion} />
     <meta name="theme-color" content="#1a1722" />
     <link rel="canonical" href={canonica} />
-    {IDIOMAS.map((i) => <link rel="alternate" hreflang={i} href={completa(enlacePagina(i, pagina))} />)}
-    {esInicio && <link rel="alternate" hreflang="x-default" href={completa(enlace(''))} />}
+    {IDIOMAS.map((i) => <link rel="alternate" hreflang={i} href={absoluta(enlacePagina(i, pagina))} />)}
+    <link rel="alternate" hreflang="x-default" href={porDefecto} />
     <link rel="alternate" type="application/rss+xml" title={t.rssTitulo} href={enlace(`${idioma}/rss.xml`)} />
     <link rel="sitemap" href={enlace('sitemap-index.xml')} />
     <link rel="icon" type="image/png" href={enlace('icono.png')} />
@@ -45,12 +48,12 @@ const canonica = completa(enlacePagina(idioma, pagina));
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonica} />
     <meta property="og:locale" content={idioma === 'es' ? 'es_ES' : 'en_US'} />
-    <meta property="og:image" content={completa(tabernaOg)} />
+    <meta property="og:image" content={absoluta(tabernaOg)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.altTaberna} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={completa(tabernaOg)} />
+    <meta name="twitter:image" content={absoluta(tabernaOg)} />
     <meta name="twitter:image:alt" content={t.altTaberna} />
   </head>
   <body>
@@ -99,6 +102,7 @@ const canonica = completa(enlacePagina(idioma, pagina));
     <footer class="pie">
       <p>Ringward: First Ring · {t.inicio.estado}</p>
       <p><a href={enlace(`${idioma}/rss.xml`)}>{t.rssTexto}</a></p>
+      <Pie idioma={idioma} />
     </footer>
   </body>
 </html>

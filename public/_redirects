@@ -1,0 +1,2 @@
+# Redirecciones de Cloudflare Pages. El original español de las páginas legales va sin idioma en la dirección.
+/es/legal/* /legal/:splat 301

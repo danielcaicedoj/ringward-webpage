@@ -1,0 +1,13 @@
+---
+// Enlaces legales y contacto, para el pie de todas las páginas.
+import { CORREO, LEGALES, TEXTOS, enlacePagina, type Idioma } from '../textos';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const t = TEXTOS[idioma];
+---
+
+{LEGALES.map((l) => <p lang={idioma}><a href={enlacePagina(idioma, l)}>{t.legal[l].menu}</a></p>)}
+<p lang={idioma}>{t.contacto}: <a href={`mailto:${CORREO}`}>{CORREO}</a></p>

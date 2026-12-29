@@ -4,7 +4,8 @@ import '../tema/tema.css';
 import './web.css';
 import logo from '../imagenes/logo.png?url';
 import tabernaOg from '../imagenes/taberna_og.jpg?url';
-import { enlace } from '../textos';
+import Pie from '../componentes/Pie.astro';
+import { IDIOMAS, absoluta, enlace, enlacePagina } from '../textos';
 
 interface Props {
   titulo: string;
@@ -22,18 +23,30 @@ const { titulo, descripcion, indexar = true } = Astro.props;
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <meta name="theme-color" content="#1a1722" />
-    {indexar ? <link rel="canonical" href={new URL(enlace(''), Astro.site).href} /> : <meta name="robots" content="noindex" />}
+    {
+      indexar ? (
+        <>
+          <link rel="canonical" href={absoluta(enlace(''))} />
+          {IDIOMAS.map((i) => <link rel="alternate" hreflang={i} href={absoluta(enlacePagina(i, 'inicio'))} />)}
+          <link rel="alternate" hreflang="x-default" href={absoluta(enlace(''))} />
+          <meta property="og:url" content={absoluta(enlace(''))} />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
     <link rel="icon" type="image/png" href={enlace('icono.png')} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
-    <meta property="og:image" content={new URL(tabernaOg, Astro.site).href} />
+    <meta property="og:image" content={absoluta(tabernaOg)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={new URL(tabernaOg, Astro.site).href} />
+    <meta name="twitter:image" content={absoluta(tabernaOg)} />
   </head>
   <body>
     <main id="contenido" class="sola" style="margin: 0; max-width: none">
       <img class="pixel" src={logo} width="324" height="102" alt="Ringward: First Ring" />
       <slot />
     </main>
+    {IDIOMAS.map((i) => <footer class="pie" aria-label={i === 'es' ? 'Español' : 'English'}><Pie idioma={i} /></footer>)}
   </body>
 </html>

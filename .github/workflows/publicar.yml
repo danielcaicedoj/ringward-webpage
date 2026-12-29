@@ -18,15 +18,17 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ASTRO_TELEMETRY_DISABLED: 1
+      BASE_WEB: /ringward-webpage   # GitHub Pages publica en esta carpeta; Cloudflare, en la raíz
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .node-version
           cache: npm
       - run: npm ci
       - run: npm run build
       - run: npm run revisar
+      - run: npm run probar
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

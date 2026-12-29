@@ -1,18 +1,18 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { NOVEDADES } from '../../novedades';
-import { IDIOMAS, TEXTOS, enlacePagina, type Idioma } from '../../textos';
+import { IDIOMAS, TEXTOS, absoluta, enlacePagina, type Idioma } from '../../textos';
 
 export const getStaticPaths = () => IDIOMAS.map((idioma) => ({ params: { idioma } }));
 
-export function GET({ params, site }: APIContext) {
+export function GET({ params }: APIContext) {
   const idioma = params.idioma as Idioma;
   const t = TEXTOS[idioma];
-  const pagina = enlacePagina(idioma, 'novedades');
+  const pagina = absoluta(enlacePagina(idioma, 'novedades'));
   return rss({
     title: t.rssTitulo,
     description: t.seccion.novedades.resumen,
-    site: new URL(pagina, site),
+    site: pagina,
     items: NOVEDADES.map((n) => ({
       title: n.titulo[idioma],
       description: n.resumen[idioma],

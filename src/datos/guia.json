@@ -1,0 +1,2242 @@
+{
+ "isla": {
+  "precio": [
+   "3 de oro",
+   "3 gold"
+  ],
+  "max": 16,
+  "niveles": 5,
+  "tabla": [
+   [
+    1,
+    50,
+    [
+     "—",
+     "—"
+    ]
+   ],
+   [
+    2,
+    70,
+    [
+     "5 de oro",
+     "5 gold"
+    ]
+   ],
+   [
+    3,
+    90,
+    [
+     "15 de oro",
+     "15 gold"
+    ]
+   ],
+   [
+    4,
+    115,
+    [
+     "40 de oro",
+     "40 gold"
+    ]
+   ],
+   [
+    5,
+    142,
+    [
+     "100 de oro",
+     "100 gold"
+    ]
+   ]
+  ],
+  "casas": [
+   [
+    [
+     "Cabaña",
+     "Hut"
+    ],
+    [
+     "Incluida",
+     "Included"
+    ]
+   ],
+   [
+    [
+     "Casa",
+     "House"
+    ],
+    [
+     "1 de oro",
+     "1 gold"
+    ]
+   ],
+   [
+    [
+     "Casa grande",
+     "Large house"
+    ],
+    [
+     "4 de oro",
+     "4 gold"
+    ]
+   ],
+   [
+    [
+     "Mansión",
+     "Mansion"
+    ],
+    [
+     "12 de oro",
+     "12 gold"
+    ]
+   ]
+  ],
+  "cuota_dias": 7,
+  "animales": 16,
+  "especies": [
+   [
+    [
+     "Gallina",
+     "Chicken"
+    ],
+    [
+     [
+      "Trigo",
+      "Wheat"
+     ],
+     [
+      "Bayas",
+      "Berries"
+     ],
+     [
+      "Maíz",
+      "Corn"
+     ]
+    ],
+    [
+     "Huevo",
+     "Egg"
+    ],
+    [
+     "Carne de gallina",
+     "Chicken meat"
+    ]
+   ],
+   [
+    [
+     "Cerdo",
+     "Pig"
+    ],
+    [
+     [
+      "Zanahoria",
+      "Carrot"
+     ],
+     [
+      "Setas",
+      "Mushrooms"
+     ],
+     [
+      "Bayas",
+      "Berries"
+     ],
+     [
+      "Manzana",
+      "Apple"
+     ],
+     [
+      "Col",
+      "Cabbage"
+     ],
+     [
+      "Calabaza",
+      "Pumpkin"
+     ]
+    ],
+    [
+     "—",
+     "—"
+    ],
+    [
+     "Carne de cerdo",
+     "Pork"
+    ]
+   ],
+   [
+    [
+     "Vaca",
+     "Cow"
+    ],
+    [
+     [
+      "Trigo",
+      "Wheat"
+     ]
+    ],
+    [
+     "Leche",
+     "Milk"
+    ],
+    [
+     "Carne de vaca",
+     "Beef"
+    ]
+   ]
+  ],
+  "molino_dia": 20,
+  "tolera": [
+   40,
+   30
+  ]
+ },
+ "cultivos": [
+  [
+   [
+    "Algodón",
+    "Cotton"
+   ],
+   [
+    "2",
+    "2"
+   ],
+   [
+    [
+     "Bosque",
+     "Forest"
+    ],
+    [
+     "Desierto",
+     "Desert"
+    ],
+    [
+     "Sabana",
+     "Savanna"
+    ]
+   ]
+  ],
+  [
+   [
+    "Arroz",
+    "Rice"
+   ],
+   [
+    "1,5",
+    "1.5"
+   ],
+   [
+    [
+     "Pantano",
+     "Swamp"
+    ],
+    [
+     "Manglar",
+     "Mangrove"
+    ]
+   ]
+  ],
+  [
+   [
+    "Bayas",
+    "Berries"
+   ],
+   [
+    "2",
+    "2"
+   ],
+   [
+    [
+     "Bosque",
+     "Forest"
+    ],
+    [
+     "Taiga",
+     "Taiga"
+    ],
+    [
+     "Bosque otoñal",
+     "Autumn forest"
+    ],
+    [
+     "Robledal antiguo",
+     "Ancient oak grove"
+    ],
+    [
+     "Bosque blanco",
+     "White forest"
+    ]
+   ]
+  ],
+  [
+   [
+    "Calabaza",
+    "Pumpkin"
+   ],
+   [
+    "2,5",
+    "2.5"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ],
+    [
+     "Bosque otoñal",
+     "Autumn forest"
+    ],
+    [
+     "Bosque tropical",
+     "Tropical forest"
+    ]
+   ]
+  ],
+  [
+   [
+    "Caña de azúcar",
+    "Sugar cane"
+   ],
+   [
+    "2",
+    "2"
+   ],
+   [
+    [
+     "Bosque tropical",
+     "Tropical forest"
+    ]
+   ]
+  ],
+  [
+   [
+    "Cebada",
+    "Barley"
+   ],
+   [
+    "1,5",
+    "1.5"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ],
+    [
+     "Bosque otoñal",
+     "Autumn forest"
+    ],
+    [
+     "Estepa",
+     "Steppe"
+    ]
+   ]
+  ],
+  [
+   [
+    "Cebolla",
+    "Onion"
+   ],
+   [
+    "1",
+    "1"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ],
+    [
+     "Costa",
+     "Coast"
+    ],
+    [
+     "Estepa",
+     "Steppe"
+    ]
+   ]
+  ],
+  [
+   [
+    "Col",
+    "Cabbage"
+   ],
+   [
+    "1,5",
+    "1.5"
+   ],
+   [
+    [
+     "Bosque",
+     "Forest"
+    ],
+    [
+     "Tundra",
+     "Tundra"
+    ],
+    [
+     "Taiga",
+     "Taiga"
+    ],
+    [
+     "Costa",
+     "Coast"
+    ],
+    [
+     "Bosque blanco",
+     "White forest"
+    ]
+   ]
+  ],
+  [
+   [
+    "Maíz",
+    "Corn"
+   ],
+   [
+    "2",
+    "2"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ],
+    [
+     "Sabana",
+     "Savanna"
+    ],
+    [
+     "Bosque tropical",
+     "Tropical forest"
+    ]
+   ]
+  ],
+  [
+   [
+    "Plátano",
+    "Banana"
+   ],
+   [
+    "2,5",
+    "2.5"
+   ],
+   [
+    [
+     "Bosque tropical",
+     "Tropical forest"
+    ]
+   ]
+  ],
+  [
+   [
+    "Setas",
+    "Mushrooms"
+   ],
+   [
+    "2",
+    "2"
+   ],
+   [
+    [
+     "Bosque",
+     "Forest"
+    ],
+    [
+     "Pantano",
+     "Swamp"
+    ],
+    [
+     "Bosque otoñal",
+     "Autumn forest"
+    ],
+    [
+     "Robledal antiguo",
+     "Ancient oak grove"
+    ]
+   ]
+  ],
+  [
+   [
+    "Trigo",
+    "Wheat"
+   ],
+   [
+    "1,5",
+    "1.5"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ],
+    [
+     "Bosque otoñal",
+     "Autumn forest"
+    ],
+    [
+     "Estepa",
+     "Steppe"
+    ]
+   ]
+  ],
+  [
+   [
+    "Uva",
+    "Grapes"
+   ],
+   [
+    "3",
+    "3"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ],
+    [
+     "Bosque",
+     "Forest"
+    ]
+   ]
+  ],
+  [
+   [
+    "Zanahoria",
+    "Carrot"
+   ],
+   [
+    "1",
+    "1"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ],
+    [
+     "Bosque",
+     "Forest"
+    ],
+    [
+     "Bosque otoñal",
+     "Autumn forest"
+    ],
+    [
+     "Costa",
+     "Coast"
+    ]
+   ]
+  ]
+ ],
+ "oficio": {
+  "profesiones": [
+   [
+    "Herrería",
+    "Blacksmithing"
+   ],
+   [
+    "Artesanía",
+    "Craftsmanship"
+   ],
+   [
+    "Fundición",
+    "Smelting"
+   ],
+   [
+    "Cocina",
+    "Cooking"
+   ],
+   [
+    "Alquimia",
+    "Alchemy"
+   ],
+   [
+    "Tejeduría",
+    "Weaving"
+   ],
+   [
+    "Carpintería",
+    "Carpentry"
+   ],
+   [
+    "Cantería",
+    "Stonemasonry"
+   ],
+   [
+    "Albañilería",
+    "Bricklaying"
+   ],
+   [
+    "Peletería",
+    "Leatherworking"
+   ],
+   [
+    "Joyería",
+    "Jewelcrafting"
+   ],
+   [
+    "Escritura",
+    "Writing"
+   ],
+   [
+    "Pesca",
+    "Fishing"
+   ]
+  ],
+  "estaciones": [
+   [
+    [
+     "Forja",
+     "Forge"
+    ],
+    [
+     "Fundición",
+     "Smelting"
+    ]
+   ],
+   [
+    [
+     "Yunque",
+     "Anvil"
+    ],
+    [
+     "Herrería",
+     "Blacksmithing"
+    ]
+   ],
+   [
+    [
+     "Mesa de trabajo",
+     "Workbench"
+    ],
+    [
+     "Artesanía",
+     "Craftsmanship"
+    ]
+   ],
+   [
+    [
+     "Banco de curtidor",
+     "Tanner's bench"
+    ],
+    [
+     "Peletería",
+     "Leatherworking"
+    ]
+   ],
+   [
+    [
+     "Mesa de tallado",
+     "Gem-cutting table"
+    ],
+    [
+     "Joyería",
+     "Jewelcrafting"
+    ]
+   ],
+   [
+    [
+     "Horno",
+     "Oven"
+    ],
+    [
+     "Cocina",
+     "Cooking"
+    ]
+   ],
+   [
+    [
+     "Estación de cocina",
+     "Cooking station"
+    ],
+    [
+     "Cocina",
+     "Cooking"
+    ]
+   ],
+   [
+    [
+     "Mesa de pociones",
+     "Potion table"
+    ],
+    [
+     "Alquimia",
+     "Alchemy"
+    ]
+   ],
+   [
+    [
+     "Telar",
+     "Loom"
+    ],
+    [
+     "Tejeduría",
+     "Weaving"
+    ]
+   ],
+   [
+    [
+     "Cuba de fermentación",
+     "Fermenting vat"
+    ],
+    [
+     "Cocina",
+     "Cooking"
+    ]
+   ],
+   [
+    [
+     "Alambique",
+     "Alembic"
+    ],
+    [
+     "Cocina",
+     "Cooking"
+    ]
+   ],
+   [
+    [
+     "Barril de envejecer",
+     "Ageing barrel"
+    ],
+    [
+     "Cocina",
+     "Cooking"
+    ]
+   ],
+   [
+    [
+     "Atril de escriba",
+     "Scribe's lectern"
+    ],
+    [
+     "Escritura",
+     "Writing"
+    ]
+   ],
+   [
+    [
+     "Banco de carpintero",
+     "Carpenter's bench"
+    ],
+    [
+     "Carpintería",
+     "Carpentry"
+    ]
+   ],
+   [
+    [
+     "Cortador de piedra",
+     "Stonecutter"
+    ],
+    [
+     "Cantería",
+     "Stonemasonry"
+    ]
+   ],
+   [
+    [
+     "Horno de alfarero",
+     "Potter's kiln"
+    ],
+    [
+     "Albañilería",
+     "Bricklaying"
+    ]
+   ],
+   [
+    [
+     "Crafteo a mano",
+     "Hand crafting"
+    ],
+    [
+     "Artesanía",
+     "Craftsmanship"
+    ]
+   ],
+   [
+    [
+     "Fogata",
+     "Campfire"
+    ],
+    [
+     "Cocina",
+     "Cooking"
+    ]
+   ]
+  ],
+  "rangos": [
+   [
+    "Novicio",
+    "Novice"
+   ],
+   [
+    "Principiante",
+    "Beginner"
+   ],
+   [
+    "Aprendiz",
+    "Apprentice"
+   ],
+   [
+    "Oficial",
+    "Journeyman"
+   ],
+   [
+    "Experto",
+    "Expert"
+   ],
+   [
+    "Artesano",
+    "Artisan"
+   ],
+   [
+    "Maestro",
+    "Master"
+   ],
+   [
+    "Gran maestro",
+    "Grandmaster"
+   ]
+  ],
+  "nivel_max": 80,
+  "calidades": [
+   [
+    "Mala",
+    "Poor"
+   ],
+   [
+    "Media",
+    "Average"
+   ],
+   [
+    "Buena",
+    "Good"
+   ],
+   [
+    "Muy buena",
+    "Very good"
+   ],
+   [
+    "Excelente",
+    "Excellent"
+   ],
+   [
+    "Extraordinaria",
+    "Extraordinary"
+   ]
+  ],
+  "pasos": [
+   3,
+   15
+  ]
+ },
+ "comidas": [
+  {
+   "nombre": [
+    "Carne asada",
+    "Roast meat"
+   ],
+   "estacion": [
+    "Fogata",
+    "Campfire"
+   ],
+   "pide": [
+    [
+     "Carne de vaca",
+     "Beef",
+     1
+    ]
+   ]
+  },
+  {
+   "nombre": [
+    "Pescado asado",
+    "Roast fish"
+   ],
+   "estacion": [
+    "Fogata",
+    "Campfire"
+   ],
+   "pide": [
+    [
+     "Pescado",
+     "Fish",
+     1
+    ]
+   ]
+  },
+  {
+   "nombre": [
+    "Pan",
+    "Bread"
+   ],
+   "estacion": [
+    "Horno",
+    "Oven"
+   ],
+   "pide": [
+    [
+     "Trigo",
+     "Wheat",
+     3
+    ]
+   ]
+  },
+  {
+   "nombre": [
+    "Guiso de zanahoria",
+    "Carrot stew"
+   ],
+   "estacion": [
+    "Estación de cocina",
+    "Cooking station"
+   ],
+   "pide": [
+    [
+     "Cuenco",
+     "Bowl",
+     1
+    ],
+    [
+     "Zanahoria",
+     "Carrot",
+     3
+    ],
+    [
+     "Carne asada",
+     "Roast meat",
+     1
+    ]
+   ]
+  },
+  {
+   "nombre": [
+    "Guiso de setas",
+    "Mushroom stew"
+   ],
+   "estacion": [
+    "Estación de cocina",
+    "Cooking station"
+   ],
+   "pide": [
+    [
+     "Cuenco",
+     "Bowl",
+     1
+    ],
+    [
+     "Setas",
+     "Mushrooms",
+     4
+    ]
+   ]
+  },
+  {
+   "nombre": [
+    "Hamburguesa",
+    "Burger"
+   ],
+   "estacion": [
+    "Estación de cocina",
+    "Cooking station"
+   ],
+   "pide": [
+    [
+     "Pan",
+     "Bread",
+     1
+    ],
+    [
+     "Carne asada",
+     "Roast meat",
+     1
+    ]
+   ]
+  },
+  {
+   "nombre": [
+    "Brocheta de pescado",
+    "Fish skewer"
+   ],
+   "estacion": [
+    "Fogata",
+    "Campfire"
+   ],
+   "pide": [
+    [
+     "Pescado",
+     "Fish",
+     2
+    ],
+    [
+     "Madera",
+     "Wood",
+     1
+    ]
+   ]
+  },
+  {
+   "nombre": [
+    "Arroz con leche",
+    "Rice pudding"
+   ],
+   "estacion": [
+    "Estación de cocina",
+    "Cooking station"
+   ],
+   "pide": [
+    [
+     "Cuenco",
+     "Bowl",
+     1
+    ],
+    [
+     "Arroz",
+     "Rice",
+     3
+    ],
+    [
+     "Leche",
+     "Milk",
+     1
+    ],
+    [
+     "Azúcar",
+     "Sugar",
+     1
+    ]
+   ]
+  }
+ ],
+ "bebidas": {
+  "tanda": 4,
+  "dias": [
+   "3",
+   "3"
+  ],
+  "por_destilado": 3,
+  "barril": 8,
+  "edades": [
+   [
+    [
+     "Joven",
+     "Young"
+    ],
+    [
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1"
+    ]
+   ],
+   [
+    [
+     "Reposado",
+     "Rested"
+    ],
+    [
+     "7",
+     "7"
+    ],
+    [
+     "1,3",
+     "1.3"
+    ]
+   ],
+   [
+    [
+     "Añejo",
+     "Aged"
+    ],
+    [
+     "21",
+     "21"
+    ],
+    [
+     "1,7",
+     "1.7"
+    ]
+   ],
+   [
+    [
+     "Gran reserva",
+     "Grand reserve"
+    ],
+    [
+     "56",
+     "56"
+    ],
+    [
+     "2,5",
+     "2.5"
+    ]
+   ]
+  ],
+  "lista": [
+   [
+    [
+     "Vino",
+     "Wine"
+    ],
+    [
+     [
+      "Uva",
+      "Grapes",
+      8
+     ]
+    ],
+    [
+     "Brandi",
+     "Brandy"
+    ]
+   ],
+   [
+    [
+     "Cerveza",
+     "Beer"
+    ],
+    [
+     [
+      "Cebada",
+      "Barley",
+      5
+     ],
+     [
+      "Trigo",
+      "Wheat",
+      3
+     ]
+    ],
+    [
+     "Aguardiente de malta",
+     "Malt spirit"
+    ]
+   ],
+   [
+    [
+     "Guarapo",
+     "Cane beer"
+    ],
+    [
+     [
+      "Caña de azúcar",
+      "Sugar cane",
+      6
+     ]
+    ],
+    [
+     "Ron",
+     "Rum"
+    ]
+   ],
+   [
+    [
+     "Hidromiel",
+     "Mead"
+    ],
+    [
+     [
+      "Miel",
+      "Honey",
+      4
+     ]
+    ],
+    [
+     "Aguardiente de miel",
+     "Honey spirit"
+    ]
+   ],
+   [
+    [
+     "Sidra",
+     "Cider"
+    ],
+    [
+     [
+      "Manzana",
+      "Apple",
+      6
+     ]
+    ],
+    [
+     "Aguardiente de manzana",
+     "Apple brandy"
+    ]
+   ],
+   [
+    [
+     "Vino de arroz",
+     "Rice wine"
+    ],
+    [
+     [
+      "Arroz",
+      "Rice",
+      8
+     ]
+    ],
+    [
+     "Licor de arroz",
+     "Rice liquor"
+    ]
+   ],
+   [
+    [
+     "Leche fermentada",
+     "Fermented milk"
+    ],
+    [
+     [
+      "Leche",
+      "Milk",
+      4
+     ]
+    ],
+    [
+     "Aguardiente de leche",
+     "Milk spirit"
+    ]
+   ],
+   [
+    [
+     "Vino de bayas",
+     "Berry wine"
+    ],
+    [
+     [
+      "Bayas",
+      "Berries",
+      10
+     ]
+    ],
+    [
+     "Licor de bayas",
+     "Berry liqueur"
+    ]
+   ]
+  ]
+ },
+ "monturas": [
+  [
+   [
+    "Jabalí",
+    "Boar"
+   ],
+   [
+    "Liviana",
+    "Light"
+   ],
+   [
+    [
+     "Trufa",
+     "Truffle"
+    ]
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ],
+    [
+     "Bosque otoñal",
+     "Autumn forest"
+    ],
+    [
+     "Sabana",
+     "Savanna"
+    ],
+    [
+     "Estepa",
+     "Steppe"
+    ]
+   ],
+   false
+  ],
+  [
+   [
+    "Cangrejo de playa",
+    "Beach crab"
+   ],
+   [
+    "De carga",
+    "Pack"
+   ],
+   [
+    [
+     "Cebo de algas",
+     "Seaweed bait"
+    ]
+   ],
+   [
+    [
+     "Costa",
+     "Coast"
+    ],
+    [
+     "Manglar",
+     "Mangrove"
+    ]
+   ],
+   false
+  ],
+  [
+   [
+    "Huargo",
+    "Warg"
+   ],
+   [
+    "Liviana",
+    "Light"
+   ],
+   [
+    [
+     "Hueso con carne",
+     "Meaty bone"
+    ]
+   ],
+   [
+    [
+     "Bosque otoñal",
+     "Autumn forest"
+    ],
+    [
+     "Tundra",
+     "Tundra"
+    ],
+    [
+     "Taiga",
+     "Taiga"
+    ],
+    [
+     "Estepa",
+     "Steppe"
+    ]
+   ],
+   true
+  ],
+  [
+   [
+    "Oso",
+    "Bear"
+   ],
+   [
+    "Pesada",
+    "Heavy"
+   ],
+   [
+    [
+     "Carne de venado",
+     "Venison"
+    ],
+    [
+     "Carne de conejo",
+     "Rabbit meat"
+    ]
+   ],
+   [
+    [
+     "Bosque otoñal",
+     "Autumn forest"
+    ],
+    [
+     "Tundra",
+     "Tundra"
+    ],
+    [
+     "Taiga",
+     "Taiga"
+    ],
+    [
+     "Robledal antiguo",
+     "Ancient oak grove"
+    ]
+   ],
+   false
+  ],
+  [
+   [
+    "Oso lechuza",
+    "Owlbear"
+   ],
+   [
+    "Pesada",
+    "Heavy"
+   ],
+   [
+    [
+     "Panal de miel",
+     "Honeycomb"
+    ]
+   ],
+   [
+    [
+     "Bosque",
+     "Forest"
+    ]
+   ],
+   true
+  ],
+  [
+   [
+    "Corredor de dunas",
+    "Dune runner"
+   ],
+   [
+    "Liviana",
+    "Light"
+   ],
+   [
+    [
+     "Carne de lobo",
+     "Wolf meat"
+    ],
+    [
+     "Carne de conejo",
+     "Rabbit meat"
+    ]
+   ],
+   [
+    [
+     "Cañón rojo",
+     "Red canyon"
+    ],
+    [
+     "Desierto",
+     "Desert"
+    ]
+   ],
+   false
+  ],
+  [
+   [
+    "Ciervo de roble",
+    "Oak Deer"
+   ],
+   [
+    "Liviana",
+    "Light"
+   ],
+   [
+    [
+     "Bayas",
+     "Berries"
+    ]
+   ],
+   [
+    [
+     "Robledal antiguo",
+     "Ancient oak grove"
+    ]
+   ],
+   false
+  ]
+ ],
+ "doma_niveles": 5,
+ "barcos": [
+  [
+   [
+    "Bote pequeño",
+    "Small boat"
+   ],
+   2,
+   1
+  ],
+  [
+   [
+    "Velero",
+    "Sailboat"
+   ],
+   4,
+   2
+  ],
+  [
+   [
+    "Carabela",
+    "Caravel"
+   ],
+   6,
+   5
+  ],
+  [
+   [
+    "Drakkar",
+    "Longship"
+   ],
+   8,
+   3
+  ],
+  [
+   [
+    "Galeón",
+    "Galleon"
+   ],
+   12,
+   12
+  ]
+ ],
+ "pesca": {
+  "lance": [
+   4,
+   16
+  ],
+  "espera": [
+   4,
+   15
+  ],
+  "cebo": 30,
+  "ventana": [
+   "0,8",
+   "0.8"
+  ],
+  "canas": [
+   [
+    "roble",
+    "oak"
+   ],
+   [
+    "abedul",
+    "birch"
+   ]
+  ],
+  "cebos": [
+   [
+    [
+     "Lombrices",
+     "Worms"
+    ],
+    [
+     [
+      "Río",
+      "River"
+     ],
+     [
+      "Lago",
+      "Lake"
+     ],
+     [
+      "Estanque",
+      "Pond"
+     ]
+    ]
+   ],
+   [
+    [
+     "Cebo de algas",
+     "Seaweed bait"
+    ],
+    [
+     [
+      "Mar",
+      "Sea"
+     ]
+    ]
+   ],
+   [
+    [
+     "Larvas",
+     "Grubs"
+    ],
+    [
+     [
+      "Charca",
+      "Pool"
+     ]
+    ]
+   ],
+   [
+    [
+     "Cebo de entrañas",
+     "Gut bait"
+    ],
+    [
+     [
+      "Mar",
+      "Sea"
+     ],
+     [
+      "Río",
+      "River"
+     ],
+     [
+      "Lago",
+      "Lake"
+     ],
+     [
+      "Estanque",
+      "Pond"
+     ],
+     [
+      "Charca",
+      "Pool"
+     ]
+    ]
+   ]
+  ],
+  "peces": [
+   [
+    [
+     "Anguila",
+     "Eel"
+    ],
+    [
+     [
+      "Río",
+      "River"
+     ],
+     [
+      "Charca",
+      "Pool"
+     ]
+    ]
+   ],
+   [
+    [
+     "Bacalao",
+     "Cod"
+    ],
+    [
+     [
+      "Mar",
+      "Sea"
+     ]
+    ]
+   ],
+   [
+    [
+     "Bagre",
+     "Catfish"
+    ],
+    [
+     [
+      "Río",
+      "River"
+     ],
+     [
+      "Lago",
+      "Lake"
+     ]
+    ]
+   ],
+   [
+    [
+     "Barbo",
+     "Barbel"
+    ],
+    [
+     [
+      "Río",
+      "River"
+     ]
+    ]
+   ],
+   [
+    [
+     "Caballa",
+     "Mackerel"
+    ],
+    [
+     [
+      "Mar",
+      "Sea"
+     ]
+    ]
+   ],
+   [
+    [
+     "Carpa",
+     "Carp"
+    ],
+    [
+     [
+      "Lago",
+      "Lake"
+     ],
+     [
+      "Estanque",
+      "Pond"
+     ]
+    ]
+   ],
+   [
+    [
+     "Corégono",
+     "Whitefish"
+    ],
+    [
+     [
+      "Lago",
+      "Lake"
+     ]
+    ]
+   ],
+   [
+    [
+     "Dorada",
+     "Gilt-head bream"
+    ],
+    [
+     [
+      "Mar",
+      "Sea"
+     ]
+    ]
+   ],
+   [
+    [
+     "Perca",
+     "Perch"
+    ],
+    [
+     [
+      "Lago",
+      "Lake"
+     ]
+    ]
+   ],
+   [
+    [
+     "Pez dorado",
+     "Goldfish"
+    ],
+    [
+     [
+      "Estanque",
+      "Pond"
+     ]
+    ]
+   ],
+   [
+    [
+     "Saltafango",
+     "Mudskipper"
+    ],
+    [
+     [
+      "Charca",
+      "Pool"
+     ]
+    ]
+   ],
+   [
+    [
+     "Sardina",
+     "Sardine"
+    ],
+    [
+     [
+      "Mar",
+      "Sea"
+     ]
+    ]
+   ],
+   [
+    [
+     "Tenca",
+     "Tench"
+    ],
+    [
+     [
+      "Estanque",
+      "Pond"
+     ],
+     [
+      "Charca",
+      "Pool"
+     ]
+    ]
+   ],
+   [
+    [
+     "Tilapia",
+     "Tilapia"
+    ],
+    [
+     [
+      "Estanque",
+      "Pond"
+     ]
+    ]
+   ],
+   [
+    [
+     "Trucha",
+     "Trout"
+    ],
+    [
+     [
+      "Río",
+      "River"
+     ]
+    ]
+   ]
+  ]
+ },
+ "comercio": {
+  "oficio": 65,
+  "usa": 45,
+  "general": 35,
+  "nada": 15,
+  "plata": 100,
+  "oro": 100
+ },
+ "gremio": {
+  "activas": 3,
+  "rangos": [
+   [
+    "F",
+    0
+   ],
+   [
+    "E",
+    100
+   ],
+   [
+    "D",
+    350
+   ],
+   [
+    "C",
+    1000
+   ]
+  ]
+ },
+ "reputacion": [
+  [
+   [
+    "Exaltado",
+    "Exalted"
+   ],
+   42000
+  ],
+  [
+   [
+    "Venerado",
+    "Revered"
+   ],
+   21000
+  ],
+  [
+   [
+    "Honorable",
+    "Honored"
+   ],
+   9000
+  ],
+  [
+   [
+    "Amistoso",
+    "Friendly"
+   ],
+   3000
+  ],
+  [
+   [
+    "Neutral",
+    "Neutral"
+   ],
+   0
+  ]
+ ],
+ "combate": {
+  "barrido": 50,
+  "otros": 4
+ },
+ "mando": [
+  [
+   [
+    "Atacar",
+    "Attack"
+   ],
+   [
+    "RT",
+    "R2"
+   ]
+  ],
+  [
+   [
+    "Parar con el escudo o afinar el tiro",
+    "Block with the shield or steady your aim"
+   ],
+   [
+    "LT",
+    "L2"
+   ]
+  ],
+  [
+   [
+    "Saltar",
+    "Jump"
+   ],
+   [
+    "A",
+    "✕"
+   ]
+  ],
+  [
+   [
+    "Rodar (mantenido: correr)",
+    "Roll (hold: run)"
+   ],
+   [
+    "B",
+    "○"
+   ]
+  ],
+  [
+   [
+    "Usar y recoger (mantenido: recoger todo)",
+    "Use and pick up (hold: pick up everything)"
+   ],
+   [
+    "X",
+    "□"
+   ]
+  ],
+  [
+   [
+    "Montura (mantenido: gestionarla)",
+    "Mount (hold: manage it)"
+   ],
+   [
+    "Y",
+    "△"
+   ]
+  ],
+  [
+   [
+    "Habilidades (con A, B, X e Y)",
+    "Skills (with A, B, X and Y)"
+   ],
+   [
+    "RB",
+    "R1"
+   ]
+  ],
+  [
+   [
+    "Cámara y nombres",
+    "Camera and names"
+   ],
+   [
+    "LB",
+    "L1"
+   ]
+  ],
+  [
+   [
+    "Agacharse",
+    "Crouch"
+   ],
+   [
+    "LS",
+    "L3"
+   ]
+  ],
+  [
+   [
+    "Fijar un enemigo (stick a un lado: otro)",
+    "Lock on to an enemy (flick the stick: another)"
+   ],
+   [
+    "RS",
+    "R3"
+   ]
+  ],
+  [
+   [
+    "Barra: anterior",
+    "Bar: previous"
+   ],
+   [
+    "←",
+    "←"
+   ]
+  ],
+  [
+   [
+    "Barra: siguiente",
+    "Bar: next"
+   ],
+   [
+    "→",
+    "→"
+   ]
+  ],
+  [
+   [
+    "Barra: abrir",
+    "Bar: open"
+   ],
+   [
+    "↑",
+    "↑"
+   ]
+  ],
+  [
+   [
+    "Poción rápida",
+    "Quick potion"
+   ],
+   [
+    "↓",
+    "↓"
+   ]
+  ],
+  [
+   [
+    "Pausa",
+    "Pause"
+   ],
+   [
+    "Menu",
+    "Options"
+   ]
+  ],
+  [
+   [
+    "Mapa (mantenido: diario)",
+    "Map (hold: journal)"
+   ],
+   [
+    "View",
+    "Create"
+   ]
+  ]
+ ],
+ "jugadores": 8,
+ "plantas": [
+  [
+   [
+    "Aguja de miel",
+    "Honeyneedle"
+   ],
+   [
+    [
+     "Costa",
+     "Coast"
+    ]
+   ]
+  ],
+  [
+   [
+    "Aromilla",
+    "Shorethyme"
+   ],
+   [
+    [
+     "Costa",
+     "Coast"
+    ]
+   ]
+  ],
+  [
+   [
+    "Bulbo de vigía",
+    "Watchbulb"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ]
+   ]
+  ],
+  [
+   [
+    "Cosedora",
+    "Stitchwort"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ],
+    [
+     "Robledal antiguo",
+     "Ancient oak grove"
+    ]
+   ]
+  ],
+  [
+   [
+    "Dormilera",
+    "Drowsewort"
+   ],
+   [
+    [
+     "Bosque",
+     "Forest"
+    ],
+    [
+     "Robledal antiguo",
+     "Ancient oak grove"
+    ]
+   ]
+  ],
+  [
+   [
+    "Erizo púrpura",
+    "Purple urchin"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ]
+   ]
+  ],
+  [
+   [
+    "Espada fragante",
+    "Sweetblade"
+   ],
+   [
+    [
+     "Pantano",
+     "Swamp"
+    ]
+   ]
+  ],
+  [
+   [
+    "Flor solar",
+    "Sunbloom"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ]
+   ]
+  ],
+  [
+   [
+    "Hoja corazón",
+    "Heartleaf"
+   ],
+   [
+    [
+     "Costa",
+     "Coast"
+    ]
+   ]
+  ],
+  [
+   [
+    "Lino de ciénaga",
+    "Marsh flax"
+   ],
+   [
+    [
+     "Pantano",
+     "Swamp"
+    ]
+   ]
+  ],
+  [
+   [
+    "Lloraduelo",
+    "Weepwillow"
+   ],
+   [
+    [
+     "Pantano",
+     "Swamp"
+    ]
+   ]
+  ],
+  [
+   [
+    "Lumbrera",
+    "Glowwort"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ],
+    [
+     "Bosque blanco",
+     "White forest"
+    ]
+   ]
+  ],
+  [
+   [
+    "Penacho rojo",
+    "Red plume"
+   ],
+   [
+    [
+     "Bosque",
+     "Forest"
+    ]
+   ]
+  ],
+  [
+   [
+    "Penca de agua",
+    "Waterspine"
+   ],
+   [
+    [
+     "Desierto",
+     "Desert"
+    ]
+   ]
+  ],
+  [
+   [
+    "Plumilla",
+    "Featherfennel"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ]
+   ]
+  ],
+  [
+   [
+    "Racimo negro",
+    "Black cluster"
+   ],
+   [
+    [
+     "Bosque",
+     "Forest"
+    ],
+    [
+     "Robledal antiguo",
+     "Ancient oak grove"
+    ]
+   ]
+  ],
+  [
+   [
+    "Raíz de miel",
+    "Honeyroot"
+   ],
+   [
+    [
+     "Estepa",
+     "Steppe"
+    ]
+   ]
+  ],
+  [
+   [
+    "Sosiega",
+    "Calmbloom"
+   ],
+   [
+    [
+     "Llanuras",
+     "Plains"
+    ]
+   ]
+  ]
+ ]
+}

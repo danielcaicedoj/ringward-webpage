@@ -9,22 +9,28 @@ import taberna2560 from '../imagenes/taberna_2560.webp?url';
 import tabernaOg from '../imagenes/taberna_og.jpg?url';
 import Menu from '../componentes/Menu.astro';
 import Pie from '../componentes/Pie.astro';
-import { IDIOMAS, TEXTOS, absoluta, enlace, enlacePagina, esLegal, otroIdioma, type Idioma, type Pagina } from '../textos';
+import { IDIOMAS, TEXTOS, absoluta, enlace, enlacePagina, esLegal, otroIdioma, type Idioma, type Pagina, type Seccion } from '../textos';
+import { en, enlaceArticulo, type Articulo } from '../contenido/tipos';
 
 interface Props {
   idioma: Idioma;
   pagina: Pagina;
+  /** Página de dentro de la sección (una civilización, una lengua, una parte de la guía). */
+  articulo?: Articulo;
 }
-const { idioma, pagina } = Astro.props;
+const { idioma, pagina, articulo } = Astro.props;
 const t = TEXTOS[idioma];
 const esInicio = pagina === 'inicio';
-const datos = pagina === 'inicio' ? t.inicio : esLegal(pagina) ? t.legal[pagina] : t.seccion[pagina];
+const datos = articulo
+  ? { titulo: en(articulo.titulo, idioma), descripcion: en(articulo.resumen, idioma) }
+  : pagina === 'inicio' ? t.inicio : esLegal(pagina) ? t.legal[pagina] : t.seccion[pagina];
+const direccion = (i: Idioma) => (articulo ? enlaceArticulo(i, pagina as Seccion, articulo) : enlacePagina(i, pagina));
 const titulo = esInicio ? datos.titulo : `${datos.titulo} · Ringward`;
 const descripcion = datos.descripcion;
 const otro = otroIdioma(idioma);
-const canonica = absoluta(enlacePagina(idioma, pagina));
+const canonica = absoluta(direccion(idioma));
 // Para quien no lee ninguno de los dos idiomas: la página de elegir, el original de los textos legales o la versión inglesa.
-const porDefecto = absoluta(esInicio ? enlace('') : enlacePagina(esLegal(pagina) ? 'es' : 'en', pagina));
+const porDefecto = absoluta(esInicio ? enlace('') : direccion(esLegal(pagina) ? 'es' : 'en'));
 ---
 
 <!doctype html>
@@ -36,7 +42,7 @@ const porDefecto = absoluta(esInicio ? enlace('') : enlacePagina(esLegal(pagina)
     <meta name="description" content={descripcion} />
     <meta name="theme-color" content="#1a1722" />
     <link rel="canonical" href={canonica} />
-    {IDIOMAS.map((i) => <link rel="alternate" hreflang={i} href={absoluta(enlacePagina(i, pagina))} />)}
+    {IDIOMAS.map((i) => <link rel="alternate" hreflang={i} href={absoluta(direccion(i))} />)}
     <link rel="alternate" hreflang="x-default" href={porDefecto} />
     <link rel="alternate" type="application/rss+xml" title={t.rssTitulo} href={enlace(`${idioma}/rss.xml`)} />
     <link rel="sitemap" href={enlace('sitemap-index.xml')} />
@@ -66,7 +72,7 @@ const porDefecto = absoluta(esInicio ? enlace('') : enlacePagina(esLegal(pagina)
           <div class="desplegable ventana"><Menu idioma={idioma} actual={pagina} /></div>
         </details>
       </nav>
-      <a class="boton idioma" href={enlacePagina(otro, pagina)} hreflang={otro} lang={otro}>{t.otroIdioma}</a>
+      <a class="boton idioma" href={direccion(otro)} hreflang={otro} lang={otro}>{t.otroIdioma}</a>
     </header>
 
     {

@@ -1,0 +1,42 @@
+---
+// Una página de Mundo, Lenguas o Guía.
+import { Image } from 'astro:assets';
+import Base from '../../../plantillas/Base.astro';
+import Bloques from '../../../componentes/Bloques.astro';
+import Diccionario from '../../../componentes/Diccionario.astro';
+import { ARTICULOS, DICCIONARIO } from '../../../contenido';
+import { en, enlaceArticulo, type Articulo } from '../../../contenido/tipos';
+import { IDIOMAS, TEXTOS, enlacePagina, type Idioma, type Seccion } from '../../../textos';
+
+export const getStaticPaths = () =>
+  IDIOMAS.flatMap((idioma) =>
+    (Object.keys(ARTICULOS) as Seccion[]).flatMap((clave) => {
+      const lista = ARTICULOS[clave]!.flatMap((g) => g.articulos);
+      return lista.map((a, i) => ({
+        params: { idioma, seccion: TEXTOS[idioma].seccion[clave].ruta, articulo: en(a.ruta, idioma) },
+        props: { clave, a, antes: lista[i - 1], despues: lista[i + 1] },
+      }));
+    }),
+  );
+const idioma = Astro.params.idioma as Idioma;
+const { clave, a, antes, despues } = Astro.props as { clave: Seccion; a: Articulo; antes?: Articulo; despues?: Articulo };
+const t = TEXTOS[idioma];
+---
+
+<Base idioma={idioma} pagina={clave} articulo={a}>
+  <article class:list={['seccion', 'ventana', { ancha: a === DICCIONARIO }]}>
+    <p class="migas"><a href={enlacePagina(idioma, clave)}>{t.seccion[clave].titulo}</a></p>
+    <header class="titular" style={a.color && `border-color:${a.color}`}>
+      {a.escudo && <Image class="pixel" src={a.escudo.src} alt={en(a.escudo.alt, idioma)} width={96} height={108} />}
+      <h1>{en(a.titulo, idioma)}</h1>
+    </header>
+    <p class="entradilla">{en(a.resumen, idioma)}</p>
+    <Bloques idioma={idioma} bloques={a.bloques} />
+    {a === DICCIONARIO && <Diccionario idioma={idioma} />}
+    <nav class="vecinas" aria-label={t.seccion[clave].titulo}>
+      {antes && <a rel="prev" href={enlaceArticulo(idioma, clave, antes)}><span>{t.anterior}</span>{en(antes.titulo, idioma)}</a>}
+      {despues && <a rel="next" href={enlaceArticulo(idioma, clave, despues)}><span>{t.siguiente}</span>{en(despues.titulo, idioma)}</a>}
+    </nav>
+    <p class="acciones"><a class="boton" href={enlacePagina(idioma, clave)}>{t.todas}</a></p>
+  </article>
+</Base>

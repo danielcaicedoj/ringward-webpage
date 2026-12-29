@@ -70,6 +70,41 @@ main:focus { outline: none; }
 .seccion h1 { margin-bottom: .25em; }
 .seccion .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin: 1.5rem 0 0; }
 
+/* páginas de Mundo, Lenguas y Guía */
+.seccion .indice { margin: 0 0 1.5rem; }
+.seccion .indice li:last-child { grid-column: auto; }
+.ancha { max-width: 64rem; }
+.migas { margin: 0; }
+.titular { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; padding-bottom: .5rem; border-bottom: 6px solid var(--oro-oscuro); }
+.titular h1 { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: clamp(2rem, 7vw, 3rem); }
+.titular img { flex: none; width: 64px; height: 72px; }
+.entradilla { font-size: 1.125rem; color: var(--dorado); }
+.foto { display: block; max-width: 100%; height: auto; margin: 0 auto 1.25rem; border: 3px solid var(--oro-oscuro); }
+.cita { margin: 1.25rem 0; padding: .25rem 0 .25rem 1rem; border-left: 6px solid var(--oro-oscuro); }
+.cita blockquote { margin: 0; font: 1.5rem/1.25 var(--fuente-ui); }
+.cita figcaption { color: var(--gris); }
+.ficha { margin: 0 0 1.5rem; }
+.ficha div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 1rem; padding: .375rem 0; border-bottom: 2px solid var(--linea); }
+.ficha dt { color: var(--dorado); }
+.ficha dd { margin: 0; }
+.seccion .tabla { margin: 0 0 1.5rem; }
+.seccion .tabla table { width: 100%; border-collapse: collapse; }
+.seccion .tabla :is(th, td) { padding: .375rem .625rem; border: 2px solid var(--linea); text-align: left; vertical-align: top; }
+.seccion .tabla th { color: var(--dorado); }
+.seccion :is(li, dd) { overflow-wrap: break-word; }
+.seccion kbd { display: inline-block; padding: 0 .375rem; border: 2px solid var(--tarjeta-borde); background: var(--negro); color: var(--dorado); font: 1.125rem/1.25 var(--fuente-ui); white-space: nowrap; }
+.vecinas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; margin-top: 2rem; padding-top: 1rem; border-top: 3px solid var(--linea); }
+.vecinas span { display: block; color: var(--gris); font-size: .875rem; }
+.vecinas a[rel="next"] { margin-left: auto; text-align: right; }
+.buscador { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: end; margin-bottom: .75rem; }
+.buscador label { display: block; }
+.buscador :is(input, select) { display: block; width: 100%; min-height: 2.75rem; background: var(--negro); color: var(--texto); font: 1.25rem/1.25 var(--fuente-ui); }
+.buscador select { border: 3px solid var(--tarjeta-borde); padding: 0 .5rem; }
+.buscador[hidden], .seccion tr[hidden] { display: none; }
+@media (max-width: 32rem) {
+  .ficha div { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* páginas legales */
 .legal h1 { font-size: clamp(2rem, 6vw, 3rem); }
 .legal h2 { font-size: 1.75rem; margin-top: 1.25em; }
@@ -86,3 +121,5 @@ main:focus { outline: none; }
 .sola { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: 2rem; padding: 1.5rem; text-align: center; }
 .sola .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; width: 100%; max-width: 46rem; }
 .sola h1, .sola h2 { font-size: 2rem; }
+.diccionario .lengua th { background: var(--negro); font-size: 1.5rem; }
+.diccionario td:first-child { color: var(--dorado); }

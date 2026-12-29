@@ -6,6 +6,9 @@ export type Txt = readonly [es: string, en: string];
 /** Un texto igual en los dos idiomas (nombres propios, palabras de una lengua, números) puede ir suelto. */
 export type Celda = Txt | string;
 
+/** Una imagen vale para los dos idiomas, o una para cada uno; null, si en ese idioma no hay. */
+export type Foto = ImageMetadata | readonly [es: ImageMetadata | null, en: ImageMetadata | null];
+
 export type Bloque =
   | { t: 'h'; x: Txt }
   | { t: 'p'; x: Txt }
@@ -15,7 +18,7 @@ export type Bloque =
   | { t: 'ficha'; x: readonly (readonly [Celda, Celda])[] }
   | { t: 'tabla'; titulo: Txt; cab: readonly Celda[]; filas: readonly (readonly Celda[])[] }
   | { t: 'diccionario'; lengua: string; x: Txt }
-  | { t: 'img'; src: ImageMetadata; alt: Txt };
+  | { t: 'img'; src: Foto; alt: Txt };
 
 export interface Articulo {
   /** Dirección en cada idioma, sin la sección. */
@@ -37,6 +40,8 @@ export const cita = (es: string, en: string, de: Celda): Bloque => ({ t: 'cita',
 
 const N = { es: 0, en: 1 } as const;
 export const en = (x: Celda, idioma: Idioma): string => (typeof x === 'string' ? x : x[N[idioma]]);
+
+export const foto = (f: Foto, idioma: Idioma): ImageMetadata | null => ('src' in f ? f : f[N[idioma]]);
 
 const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 /** Marcas de los textos: **negrita**, {tecla} y _palabra de una lengua del juego_. */

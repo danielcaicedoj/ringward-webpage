@@ -3,6 +3,7 @@ import velmora from '../imagenes/velmora-plaza.jpg';
 import manbar from '../imagenes/manbar-plaza.jpg';
 import lunmian from '../imagenes/lunmian-plaza.jpg';
 import gromgatt from '../imagenes/gromgatt-gran-salon.png';
+import claustro from '../imagenes/conclave-claustro.jpg';
 import lumbral from '../imagenes/lumbral-biblioteca.png';
 import velas from '../imagenes/barco-velas-negras.png';
 import ruhai from '../imagenes/campamento-ruhai.png';
@@ -144,6 +145,7 @@ export const CIVILIZACIONES: Articulo[] = [
         [GENTE, ['Estudiosos, custodios y muertos que vuelven a andar', 'Scholars, custodians and dead who walk again']],
         [COSTUMBRE, ['Escribirlo todo, también lo que no debería hacerse', 'Write everything down, even what should not be done']],
       ] },
+      { t: 'img', src: claustro, alt: ['Sala oscura de una torre del Cónclave: bancos de piedra a los lados de una alfombra morada, un atril, jaulas, emblemas de hueso y esqueletos que rodean a un personaje.', 'A dark hall in a Conclave tower: stone pews on either side of a purple carpet, a lectern, cages, bone emblems and skeletons surrounding a character.'] },
       h('Su historia', 'Their story'),
       p('Cuando terminó la guerra contra el Vacío quedaron demasiados muertos, y algunos no se estaban quietos. Los reinos cavaron criptas para encerrarlos y nombraron custodios que cuidaran los sellos. Era un trabajo triste, honrado y muy solitario.', 'When the war against the Void ended there were too many dead, and some of them would not lie still. The kingdoms dug crypts to hold them and named custodians to look after the seals. It was sad, honest and very lonely work.'),
       p('Pasaron las generaciones. Los custodios tenían tiempo, silencio y todas las muertes del mundo delante, y empezaron a tomar notas. Luego hicieron pruebas. De aquellos cuadernos salió la necromancia, y de los custodios que no quisieron parar salió el Cónclave.', 'Generations went by. The custodians had time, silence and every death in the world in front of them, and they began to take notes. Then they ran tests. Necromancy came out of those notebooks, and the Conclave came out of the custodians who would not stop.'),

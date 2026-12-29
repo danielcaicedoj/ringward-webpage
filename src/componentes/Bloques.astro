@@ -1,7 +1,7 @@
 ---
 // Pinta los bloques de una página de Mundo, Lenguas o Guía.
 import { Image } from 'astro:assets';
-import { RUTA_DICCIONARIO, en, enlaceArticulo, marcas, type Bloque, type Celda } from '../contenido/tipos';
+import { RUTA_DICCIONARIO, en, enlaceArticulo, foto, marcas, type Bloque, type Celda } from '../contenido/tipos';
 import type { Idioma } from '../textos';
 
 interface Props {
@@ -53,7 +53,8 @@ const m = (x: Celda) => marcas(en(x, idioma));
       case 'diccionario':
         return <p><a class="boton" href={`${enlaceArticulo(idioma, 'lenguas', { ruta: RUTA_DICCIONARIO })}#${b.lengua}`}>{en(b.x, idioma)}</a></p>;
       case 'img':
-        return <Image class="foto" src={b.src} alt={en(b.alt, idioma)} width={Math.min(693, b.src.width)} loading="lazy" />;
+        const src = foto(b.src, idioma);
+        return src && <Image class="foto" src={src} alt={en(b.alt, idioma)} width={Math.min(693, src.width)} loading="lazy" />;
     }
   })
 }

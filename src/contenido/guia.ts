@@ -1,6 +1,5 @@
 // La guía del juego: solo lo de los dos primeros anillos. Los números y las listas salen de guia.json, que genera un
 // script del juego; aquí no se escribe ninguno a mano.
-import type { ImageMetadata } from 'astro';
 import G from '../datos/guia.json';
 import armas from '../imagenes/armas-por-piezas.png';
 import comercio from '../imagenes/comercio-ofertas.png';
@@ -11,13 +10,26 @@ import gremio from '../imagenes/gremio-curtidores.png';
 import menas from '../imagenes/menas-nuevas.png';
 import pesca from '../imagenes/pesca.png';
 import plantas from '../imagenes/plantas-medicinales.png';
+import yunqueEn from '../imagenes/barra-yunque-en.png';
+import yunqueEs from '../imagenes/barra-yunque-es.png';
+import fogata from '../imagenes/cocina-fogata.jpg';
+import objetivo from '../imagenes/combate-objetivo.jpg';
+import desollar from '../imagenes/desollar.jpg';
+import tablon from '../imagenes/gremio-tablon.jpg';
+import granja from '../imagenes/isla-granja.jpg';
+import caballo from '../imagenes/montura-caballo.jpg';
+import muerteEn from '../imagenes/muerte-en.png';
+import muerteEs from '../imagenes/muerte-es.png';
+import cobre from '../imagenes/picar-cobre.jpg';
+import talar from '../imagenes/talar-roble.jpg';
+import velero from '../imagenes/velero-puerto.jpg';
 import vasijas from '../imagenes/vasijas-rompibles.png';
-import { h, p, type Articulo, type Bloque, type Celda, type Txt } from './tipos';
+import { h, p, type Articulo, type Bloque, type Celda, type Foto, type Txt } from './tipos';
 
 const lista = (...x: Celda[]): Bloque => ({ t: 'lista', x });
 const pasos = (...x: Celda[]): Bloque => ({ t: 'pasos', x });
 const tabla = (titulo: Txt, cab: Celda[], filas: Celda[][]): Bloque => ({ t: 'tabla', titulo, cab, filas });
-const img = (src: ImageMetadata, es: string, en: string): Bloque => ({ t: 'img', src, alt: [es, en] });
+const img = (src: Foto, es: string, en: string): Bloque => ({ t: 'img', src, alt: [es, en] });
 
 /** Los pares [español, inglés] del JSON, y varios juntos en una sola celda. */
 const dos = (x: string[]): Txt => [x[0], x[1]];
@@ -59,6 +71,7 @@ const EMPEZAR: Articulo[] = [
       h('Fija a tu objetivo', 'Lock on to your target'),
       p('Pulsa {Tab} y fijarás al enemigo que tengas más a mano. Verás un aro a sus pies y su barra de vida arriba. Mantén {Tab} para soltarlo. Con el mando se hace apretando el stick derecho, y en pantalla táctil, tocándolo.', 'Press {Tab} and you will lock on to the handiest enemy. A ring appears at its feet and its health bar at the top. Hold {Tab} to let go. On a controller, press the right stick; on a touch screen, tap it.'),
       p('Tus golpes van siempre a ese objetivo. Si está demasiado lejos o hay una pared en medio, el juego te avisa y no gastas nada.', 'Your blows always go to that target. If it is too far away or there is a wall between you, the game tells you and nothing is spent.'),
+      img(objetivo, 'Un personaje ante dos goblins: el que está fijado tiene un aro blanco a los pies y su barra de vida en lo alto de la pantalla.', 'A character facing two goblins: the locked one has a white ring at its feet and its health bar at the top of the screen.'),
       h('Ataque automático', 'Auto attack'),
       p('Si lo activas en Opciones, tu personaje sigue golpeando al objetivo mientras lo tengas a tiro. Se detiene un momento cuando ruedas o te cubres, y del todo si sueltas al objetivo o guardas el arma. Las habilidades las lanzas siempre tú.', 'If you turn it on in Options, your character keeps striking the target while it is within reach. It pauses when you roll or guard, and stops if you drop the target or sheathe your weapon. Skills are always yours to use.'),
       h('Esquivar y parar', 'Dodging and parrying'),
@@ -71,7 +84,8 @@ const EMPEZAR: Articulo[] = [
       p(`Muchas armas golpean en barrido. El objetivo recibe el golpe entero, y hasta ${G.combate.otros} enemigos más de los que estén al lado, el ${G.combate.barrido} %.`, `Many weapons strike in a sweep. The target takes the full hit, and up to ${G.combate.otros} more enemies beside it take ${G.combate.barrido}%.`),
       h('Mejorar con un arma', 'Getting better with a weapon'),
       p('Usar un arma te da experticia con ella, y la experticia abre sus cuatro habilidades. Cambiar de arma no borra lo aprendido, así que puedes llevar una para cada ocasión.', 'Using a weapon earns you expertise with it, and expertise unlocks its four skills. Switching weapons does not erase what you have learned, so you can carry one for every occasion.'),
-      img(armas, 'La ventana del yunque con un estoque de hierro: el arma en 3D, las listas para elegir cabezal y mango, y lo que cambia con ellos.', 'The anvil window, in Spanish, with an iron estoc: the weapon in 3D, the lists to choose its head and grip, and what they change.'),
+      // Las tres ventanas en español solo salen en las páginas en español, hasta tener las inglesas.
+      img([armas, null], 'La ventana del yunque con un estoque de hierro: el arma en 3D, las listas para elegir cabezal y mango, y lo que cambia con ellos.', 'The anvil window, in Spanish, with an iron estoc: the weapon in 3D, the lists to choose its head and grip, and what they change.'),
     ],
   },
   {
@@ -80,9 +94,11 @@ const EMPEZAR: Articulo[] = [
     resumen: ['Caer es un tropiezo, no el final.', 'Falling is a stumble, not the end.'],
     bloques: [
       p('Vas a caer alguna vez. Cuando pase verás un aviso y, a los pocos segundos, un botón para volver.', 'You will fall sooner or later. When you do, you will see a message and, a few seconds later, a button to come back.'),
+      img([muerteEs, muerteEn], 'La pantalla de «Has muerto», con el aviso de dónde volverás y el botón Reaparecer.', 'The "You have died" screen, with a note on where you will return and the Respawn button.'),
       h('Dónde vuelves', 'Where you return'),
       lista(
         ['Normalmente, a la ciudad donde te dejó tu barco.', 'Usually, to the city where your ship left you.'],
+        ['Si no elegiste ciudad al empezar, junto a la capital de tu reino.', 'If you did not choose a city at the start, near the capital of your kingdom.'],
         ['Si has elegido una base, a ella.', 'If you have chosen a base, there.'],
         ['Si caes ante un jefe, a la puerta de su sala, para volver a intentarlo.', 'If you fall to a boss, to the door of its room, ready to try again.'],
         ['En la Isla del Faro, a la parada en la que estabas.', 'On Lighthouse Isle, to the stop you were at.'],
@@ -121,15 +137,18 @@ const HACER: Articulo[] = [
       p('Acércate a lo que quieras y pulsa {E}. No hace falta que lleves la herramienta en la mano: el juego usa la mejor que tengas en la mochila.', 'Walk up to what you want and press {E}. You do not need to hold the tool: the game uses the best one in your bag.'),
       h('Talar', 'Felling'),
       p('El **roble** cae con el hacha de cobre. Para el **abedul** necesitas la de bronce. Si tu hacha no basta, verás cuál te falta.', '**Oak** falls to a copper axe. For **birch** you need a bronze one. If your axe is not good enough, you will see which one you need.'),
+      img(talar, 'Un personaje levanta el hacha ante un tronco de roble cubierto de musgo.', 'A character raising an axe before a moss-covered oak log.'),
       h('Picar', 'Mining'),
       p('En los primeros anillos buscarás **cobre**, **estaño** y carbón. El color de la roca te dice qué hay dentro. Con cobre y estaño, fundidos juntos, sale el **bronce**, y con él tu siguiente pico.', 'In the first rings you will be after **copper**, **tin** and coal. The colour in the rock tells you what is inside. Copper and tin smelted together make **bronze**, and with it, your next pickaxe.'),
       img(menas, 'Nueve clases de roca, tres de cada una: con musgo, con capas negras, con bultos verdes, con vetas blancas, con óxido, con hilos plateados, con pepitas de oro, con granos pálidos y con columnas azules.', 'Nine kinds of rock, three of each: mossy, with black layers, green lumps, white veins, rust, silver threads, gold nuggets, pale grains and blue columns.'),
+      img(cobre, 'Un personaje levanta el pico ante una veta de cobre, una roca clara con bultos verdes.', 'A character raising a pickaxe before a copper vein, a pale rock with green lumps.'),
       h('Plantas', 'Plants'),
       p('Cada planta crece donde le gusta. Estas son las más corrientes y las tierras en las que se dan:', 'Every plant grows where it likes. These are the most common ones and the lands they grow in:'),
       tabla(['Plantas corrientes', 'Common plants'], [['Planta', 'Plant'], ['Dónde crece', 'Where it grows']], G.plantas.map(([n, d]) => [dos(n as string[]), juntos(d as string[][])])),
       img(plantas, 'Los iconos en pixel art de las 61 plantas medicinales.', 'The pixel art icons of the 61 medicinal plants.'),
       h('Desollar', 'Skinning'),
       p('Después de cazar, vuelve sobre la presa y pulsa {E}: sacarás carne, piel y a veces hueso. La carne se asa, la piel va al banco de curtidor y el hueso le gusta a más de una criatura.', 'After a hunt, go back to your prey and press {E}: you will get meat, hide and sometimes bone. Meat gets roasted, hide goes to the tanner\'s bench, and more than one creature is fond of bones.'),
+      img(desollar, 'Un personaje junto a un ciervo recién cazado, tumbado en la hierba.', 'A character beside a freshly hunted deer lying on the grass.'),
       h('Y rompe cosas', 'And break things'),
       p('Las vasijas y los barriles de ruinas y criptas se rompen de un golpe, y a veces guardan algo.', 'The jars and barrels in ruins and crypts break with one hit, and sometimes there is something inside.'),
       img(vasijas, 'Doce recipientes que se rompen: vasijas de barro y de piedra, jarrones blancos y azules, dos barriles y dos cajas.', 'Twelve breakable containers: clay and stone pots, blue and white vases, two barrels and two crates.'),
@@ -146,6 +165,7 @@ const HACER: Articulo[] = [
       tabla(['Estaciones y profesiones', 'Stations and professions'], [['Estación', 'Station'], ['Profesión', 'Profession']], O.estaciones.map(([e, q]) => [dos(e), dos(q)])),
       h('El juego de la barra', 'The bar game'),
       p('Al hacer armas, armaduras, comida y pociones aparece una barra con una marca que se mueve. Párala con {Espacio} o con un clic.', 'When you make weapons, armour, food and potions, a bar appears with a moving marker. Stop it with {Space} or a click.'),
+      img([yunqueEs, yunqueEn], 'El minijuego del yunque: un martillo golpea una daga de cobre al rojo y, al lado, la barra con sus zonas roja, amarilla y verde.', 'The anvil minigame: a hammer strikes a red-hot copper dagger and, beside it, the bar with its red, yellow and green zones.'),
       lista(['**Verde**: perfecto.', '**Green**: perfect.'], ['**Amarilla**: bien.', '**Yellow**: good.'], ['**Negra**: pasable.', '**Black**: passable.'], ['**Roja**: ese paso no cuenta.', '**Red**: that step does not count.']),
       p(`Empiezas con ${O.pasos[0]} pasos por pieza y, con oficio, llegas a ${O.pasos[1]}. De cómo lo hagas depende la calidad: ${lista2(O.calidades, 0).toLowerCase()}. La última solo sale si no fallas ni una.`, `You start with ${O.pasos[0]} steps per piece and, with practice, reach ${O.pasos[1]}. How well you do decides the quality: ${lista2(O.calidades, 1).toLowerCase()}. The last one only comes if you never miss.`),
       h('Los rangos', 'The ranks'),
@@ -159,11 +179,12 @@ const HACER: Articulo[] = [
     resumen: ['Comer bien antes de salir y brindar bien al volver.', 'Eat well before you leave and toast well when you return.'],
     bloques: [
       p('Correr, pelear y picar piedra dan hambre. Si dejas que suba demasiado no podrás correr ni recuperarte, así que lleva siempre algo en la mochila. Para comer, abre el inventario con {I} y haz clic derecho en la comida.', 'Running, fighting and mining make you hungry. Let it climb too high and you will not be able to run or recover, so always keep something in your bag. To eat, open the inventory with {I} and right-click the food.'),
+      img(fogata, 'Un personaje de noche junto a una fogata encendida, rodeada de piedras.', 'A character at night beside a lit campfire ringed with stones.'),
       h('Recetas para empezar', 'Recipes to start with'),
       tabla(['Recetas sencillas', 'Simple recipes'], [['Plato', 'Dish'], ['Dónde', 'Where'], ['Lleva', 'Needs']], G.comidas.map((c) => [dos(c.nombre), dos(c.estacion), piden(c.pide)])),
       p('La carne asada sale con casi cualquier carne. Cocinar usa el juego de la barra: cuanto mejor lo hagas, mejor te sentará.', 'Roast meat works with almost any meat. Cooking uses the bar game: the better you do, the more good it does you.'),
       h('Bebidas', 'Drinks'),
-      img(cuba, 'El minijuego de la cuba, en español: un barril de vino sobre el fuego y, al lado, una barra de temperatura con la zona verde que hay que mantener.', 'The vat minigame, shown in Spanish: a barrel of wine over a fire and, next to it, a temperature bar with the green zone you have to stay in.'),
+      img([cuba, null], 'El minijuego de la cuba, en español: un barril de vino sobre el fuego y, al lado, una barra de temperatura con la zona verde que hay que mantener.', 'The vat minigame, shown in Spanish: a barrel of wine over a fire and, next to it, a temperature bar with the green zone you have to stay in.'),
       pasos(
         [`Llena la **cuba de fermentación**. Mantén la temperatura en la zona verde, y deja que fermente: ${B.dias[0]} días de juego para ${B.tanda} botellas.`, `Fill the **fermenting vat**. Keep the temperature in the green zone, then let it ferment: ${B.dias[1]} game days for ${B.tanda} bottles.`],
         [`Si quieres algo más fuerte, pásalo por el **alambique**: ${B.por_destilado} botellas se convierten en una.`, `If you want something stronger, run it through the **alembic**: ${B.por_destilado} bottles become one.`],
@@ -215,6 +236,7 @@ const TUYO: Articulo[] = [
       p(`Tu isla tiene un tipo de tierra, y a cada cultivo le va mejor en unas que en otras. Donde solo lo tolera, tarda más (su ritmo baja un ${I.tolera[0]} %) y la cosecha se queda en un ${100 - I.tolera[1]} %.`, `Your island has a kind of land, and each crop does better in some than in others. Where it merely puts up with the land, it takes longer (${I.tolera[0]}% slower growth) and the harvest is only ${100 - I.tolera[1]}%.`),
       tabla(['Cultivos', 'Crops'], [['Cultivo', 'Crop'], ['Días', 'Days'], ['Tierras que le gustan', 'Lands it likes']], G.cultivos.map(([n, d, b]) => [dos(n as string[]), dos(d as string[]), juntos(b as string[][])])),
       h('Animales', 'Animals'),
+      img(granja, 'Una granja en la isla: un huerto de trigo, zanahorias y calabazas, con vacas, cerdos y gallinas al lado.', 'A farm on the island: a plot of wheat, carrots and pumpkins, with cows, pigs and chickens beside it.'),
       p(`Compra crías a los comerciantes y pon un **comedero** y un **bebedero**. Bien comidos, dan su producto cada día y tienen crías. Caben ${I.animales} por isla.`, `Buy young animals from merchants and set out a **feeder** and a **water trough**. Well fed, they give their produce every day and have young. Each island holds ${I.animales}.`),
       tabla(['Animales de granja', 'Farm animals'], [['Animal', 'Animal'], ['Come', 'Eats'], ['Da', 'Gives']], I.especies.map(([n, c, q]) => [dos(n as string[]), juntos(c as string[][]), dos(q as string[])])),
       p(`También puedes poner una colmena, un molino que muele hasta ${I.molino_dia} de trigo al día, un establo y un corral de mascotas.`, `You can also set up a beehive, a mill that grinds up to ${I.molino_dia} wheat a day, a stable and a pet pen.`),
@@ -252,8 +274,10 @@ const TUYO: Articulo[] = [
       })),
       p('Tu primer caballo lo conoces en la Isla del Faro. Le gustan las manzanas.', 'You will meet your first horse on Lighthouse Isle. It likes apples.'),
       h('Montar', 'Riding'),
+      img(caballo, 'Un personaje cabalga por la hierba en un caballo rojizo de crines claras.', 'A character riding across the grass on a reddish horse with a pale mane.'),
       lista(['{E} para subir y bajar, {Mayús} para galopar.', '{E} to mount and dismount, {Shift} to gallop.'], ['{H} abre su silla y su carga. Cuanto más peso lleva, más despacio va.', '{H} opens its saddle and its load. The more weight it carries, the slower it goes.'], ['Las livianas corren, las pesadas aguantan y las de carga llevan de todo, y pueden tirar de una carreta.', 'Light ones run, heavy ones endure and pack ones carry everything, and can pull a cart.'], ['El carretero la cura y la cuida.', 'The carter heals it and looks after it.']),
       h('Barcos', 'Ships'),
+      img(velero, 'Un barco de dos mástiles amarrado al final de un muelle de madera, con un personaje sobre las tablas.', 'A two-masted ship moored at the end of a wooden dock, with a character standing on the planks.'),
       p('Los venden en los puertos. En un pueblo costero encontrarás los pequeños; los grandes están en las ciudades con buen muelle. Un barco no frena en seco: suelta el timón con tiempo antes de llegar a la orilla.', 'They are sold in harbours. A coastal village has the small ones; the big ones are in cities with a proper dock. A ship does not stop dead: ease off in good time before you reach the shore.'),
       tabla(['Barcos', 'Ships'], [['Barco', 'Ship'], ['Plazas', 'Seats']], G.barcos.map(([n, a]) => [dos(n as string[]), String(a)])),
     ],
@@ -267,7 +291,7 @@ const GENTE: Articulo[] = [
     resumen: ['A quién venderle cada cosa, y cuándo regatear.', 'Who to sell each thing to, and when to haggle.'],
     bloques: [
       p(`Hay tres monedas: ${C.plata} de cobre hacen una de plata, y ${C.oro} de plata, una de oro.`, `There are three coins: ${C.plata} copper make one silver, and ${C.oro} silver make one gold.`),
-      img(comercio, 'La ventana de comercio de un herrero: arriba, lo que vende; abajo, la bandeja con cuatro objetos marcados con puntos de color y lo que ofrece por ellos.', 'A blacksmith\'s trading window: his wares at the top and, below, the tray with four items marked with coloured dots and his offer for them.'),
+      img([comercio, null], 'La ventana de comercio de un herrero: arriba, lo que vende; abajo, la bandeja con cuatro objetos marcados con puntos de color y lo que ofrece por ellos.', 'A blacksmith\'s trading window: his wares at the top and, below, the tray with four items marked with coloured dots and his offer for them.'),
       h('Véndele a quien lo necesite', 'Sell to whoever needs it'),
       p('Cada oficio paga bien lo suyo y muy mal lo que no le sirve. Esto es lo que ofrecen, sobre el valor del objeto:', 'Every trade pays well for its own goods and very badly for what it cannot use. This is what they offer, out of the item\'s value:'),
       tabla(['Cuánto pagan', 'What they pay'], [['Quién', 'Who'], ['Paga', 'Pays']], [
@@ -287,6 +311,7 @@ const GENTE: Articulo[] = [
     resumen: ['Trabajo para todo el mundo y una letra que dice hasta dónde has llegado.', 'Work for everyone, and a letter that says how far you have come.'],
     bloques: [
       p('Sales de la Isla del Faro con tu licencia y el rango **F**. En las aldeas y las ciudades hay una casa del gremio con su tablón y su recepcionista: elige una misión, hazla y vuelve a cobrar. Con {G} ves las tuyas en cualquier momento.', 'You leave Lighthouse Isle with your licence and rank **F**. Villages and cities have a guild house with its board and its receptionist: choose a quest, do it and come back to be paid. Press {G} to see yours at any time.'),
+      img(tablon, 'Un personaje junto al tablón del gremio, lleno de papeles clavados, en una sala con suelo de madera.', 'A character beside the guild board, covered in pinned notes, in a hall with a wooden floor.'),
       h('Los primeros rangos', 'The first ranks'),
       tabla(['Primeros rangos', 'First ranks'], [['Rango', 'Rank'], ['Experiencia de gremio', 'Guild experience']], G.gremio.rangos.map(([l, x]) => [`**${l}**`, miles(x as number)])),
       p(`Puedes llevar ${G.gremio.activas} misiones del gremio a la vez. Se te permite coger alguna de una letra por encima de la tuya: es más dura, pero enseña más.`, `You can carry ${G.gremio.activas} guild quests at once. You are allowed to take one a letter above your own: it is harder, but it teaches you more.`),

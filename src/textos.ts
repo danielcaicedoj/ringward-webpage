@@ -41,20 +41,8 @@ interface Textos {
   noEncontrada: { titulo: string; texto: string; boton: string };
   contacto: string;
   legal: Record<Legal, { menu: string; titulo: string; descripcion: string }>;
-  borrar: {
-    presentacion: string;
-    dentro: string;
-    pasos: string[];
-    efecto: string;
-    fuera: string;
-    escribe: string;
-    con: string;
-    datos: string[];
-    plazo: string;
-    plazoTexto: string;
-    partidas: string;
-    partidasTexto: string;
-  };
+  /** Página de borrar los datos: solo lo que rodea al apartado de la política, que se saca de src/legal/. */
+  borrar: { presentacion: string; copiar: string; pasos: string[] };
   seccion: Record<Seccion, TextosSeccion>;
 }
 
@@ -92,22 +80,9 @@ export const TEXTOS: Record<Idioma, Textos> = {
       'borrar-datos': { menu: 'Borrar mis datos', titulo: 'Borrar tus datos en línea', descripcion: 'Cómo borrar los datos que Ringward usa para jugar en línea, con el juego instalado o sin él.' },
     },
     borrar: {
-      presentacion: 'Aquí se explica cómo borrar los datos que Ringward usa para jugar en línea. Es el punto 7 de la',
-      dentro: 'Dentro del juego',
-      pasos: [
-        'Abre Opciones.',
-        'Elige «Borrar mis datos en línea».',
-        'Al terminar, el juego te ofrece un correo ya escrito. Envíalo para pedirnos que borremos lo que quede en el servicio en línea.',
-      ],
-      efecto: 'Esto borra el identificador anónimo de tu dispositivo, así que nadie puede volver a entrar como ese jugador.',
-      fuera: 'Sin el juego instalado',
-      escribe: 'Escribe a',
-      con: 'con estos datos:',
-      datos: ['Tu código de jugador, que se ve en Opciones, dentro del juego.', 'Tu nombre en el juego.'],
-      plazo: 'Cuánto tardamos',
-      plazoTexto: 'Contestamos en un plazo de 15 días hábiles.',
-      partidas: 'Tus partidas',
-      partidasTexto: 'Las partidas se guardan solo en tu dispositivo. Se borran desinstalando el juego o desde el menú de partidas.',
+      presentacion: 'Aquí se explica cómo borrar los datos que Ringward usa para jugar en línea. Es el punto {n} de la',
+      copiar: 'Cómo copiar tu identificador',
+      pasos: ['Abre Opciones, dentro del juego.', 'Entra en Legal.', 'Pulsa «Copiar mi código y mi identificador» y pégalo en el correo.'],
     },
     seccion: {
       juego: { ruta: 'juego', menu: 'El juego', titulo: 'El juego', resumen: 'Qué es Ringward, cómo se juega y capturas.', descripcion: 'Qué es Ringward: First Ring y cómo se juega. Sección en preparación.' },
@@ -152,22 +127,9 @@ export const TEXTOS: Record<Idioma, Textos> = {
       'borrar-datos': { menu: 'Delete my data', titulo: 'Deleting your online data', descripcion: 'How to delete the data Ringward uses for online play, with or without the game installed.' },
     },
     borrar: {
-      presentacion: 'This page explains how to delete the data Ringward uses for online play. It is point 7 of the',
-      dentro: 'Inside the game',
-      pasos: [
-        'Open Options.',
-        'Choose "Delete my online data".',
-        'When it finishes, the game offers you an email, already written. Send it to ask us to delete whatever is left in the online service.',
-      ],
-      efecto: 'This deletes the anonymous identifier of your device, so nobody can sign in as that player again.',
-      fuera: 'Without the game installed',
-      escribe: 'Write to',
-      con: 'with these details:',
-      datos: ['Your player code, which you can see in Options, inside the game.', 'Your name in the game.'],
-      plazo: 'How long we take',
-      plazoTexto: 'We answer within 15 business days.',
-      partidas: 'Your saves',
-      partidasTexto: 'Saves are stored only on your device. They are deleted by uninstalling the game or from the saves menu.',
+      presentacion: 'This page explains how to delete the data Ringward uses for online play. It is point {n} of the',
+      copiar: 'How to copy your identifier',
+      pasos: ['Open Options, inside the game.', 'Go to Legal.', 'Press "Copy my code and my identifier" and paste it into the email.'],
     },
     seccion: {
       juego: { ruta: 'game', menu: 'The game', titulo: 'The game', resumen: 'What Ringward is, how it plays, and screenshots.', descripcion: 'What Ringward: First Ring is and how it plays. Section in preparation.' },

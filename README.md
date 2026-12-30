@@ -22,8 +22,7 @@ npm run preview  # ver lo construido
 `sitio.mjs` guarda la dirección definitiva, https://ringward.org. La usan las canónicas, `og:url`, las etiquetas de idioma, el RSS y el
 sitemap, se publique donde se publique. `public/robots.txt` y `functions/_middleware.js` la llevan escrita.
 
-La carpeta en la que se publica sale de la variable `BASE_WEB`. Sin ella es `/`, que es lo que necesita Cloudflare. El flujo de GitHub Pages
-la pone a `/ringward-webpage`. Para construir igual en Git Bash, escríbela sin la primera barra: `BASE_WEB=ringward-webpage npm run build`.
+Se publica en la raíz (`/`). Solo la variable `BASE_WEB` pondría la web dentro de una carpeta; no se usa.
 
 ## Páginas legales
 
@@ -75,10 +74,10 @@ Cada página vista cuenta como una llamada del cupo diario gratuito de las funci
 
 Con esa regla ya se pueden borrar `functions/` y `public/_routes.json`, y ninguna página gasta llamadas.
 
-## GitHub Pages
+## Comprobaciones en GitHub
 
-Cada cambio en `main` se publica también en https://danielcaicedoj.github.io/ringward-webpage/ (`.github/workflows/publicar.yml`). Allí no
-funcionan `_redirects` ni la función.
+Con cada cambio en `main`, `.github/workflows/comprobar.yml` construye la web y pasa `revisar` y `probar`. No publica nada: solo publica
+Cloudflare Pages.
 
 La letra es Jersey, de The Soft Type Project, con licencia SIL OFL 1.1 (`public/licencias/jersey-ofl.txt`).
 El nombre, el logo y las imágenes del juego no se pueden reutilizar sin permiso.

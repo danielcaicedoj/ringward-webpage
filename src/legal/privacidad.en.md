@@ -8,7 +8,7 @@ Ringward can be played without giving personal data. This policy explains what d
 
 ## 15. What is stored only on your device
 
-Your saves, characters, worlds and options are stored on your device. **They do not reach us.** If you uninstall the game or delete its data, they are lost, unless you have made a copy.
+Your saves, characters, worlds and options are stored on your device. **They do not reach us.** Your local saves and characters never leave your device. They are deleted from the saves menu. On Android, also when you uninstall the game.
 
 ## 16. What is used when you play online
 

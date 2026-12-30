@@ -8,7 +8,7 @@ Ringward se puede jugar sin dar datos personales. Esta política explica qué da
 
 ## 15. Lo que se guarda solo en tu dispositivo
 
-Tus partidas, personajes, mundos y opciones se guardan en tu dispositivo. **No nos llegan.** Si desinstalas el juego o borras sus datos, se pierden, salvo que hayas hecho una copia.
+Tus partidas, personajes, mundos y opciones se guardan en tu dispositivo. **No nos llegan.** Tus partidas y personajes locales no salen de tu dispositivo. Se borran desde el menú de partidas. En Android también al desinstalar el juego.
 
 ## 16. Lo que se usa al jugar en línea
 

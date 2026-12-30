@@ -51,7 +51,7 @@ You can **know, update, correct and ask for the deletion of** your data, and **w
 - **Inside the game:** Options → Delete my online data. It deletes the anonymous identifier of your device, so nobody can sign in as that player again. When it finishes, the game offers you an email, already written, with your player code and your full identifier, to ask us to delete whatever is left in the online service.
 - **Without the game:** write to contacto@ringward.org (or go to https://ringward.org/legal/borrar-datos) with your full identifier, which appears in Options → Legal and in the email from the button. Without it we cannot find you, because we do not store your name or your email. If you uninstalled the game and never copied the identifier, we will explain it to you.
 - We answer within **15 business days**.
-- Your local saves and characters never leave your device. They are deleted from the saves menu or when you uninstall the game.
+- Your local saves and characters never leave your device. They are deleted from the saves menu. On Android, also when you uninstall the game.
 
 ## 22. Minors
 

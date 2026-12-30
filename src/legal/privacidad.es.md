@@ -51,7 +51,7 @@ Puedes **conocer, actualizar, corregir y pedir que se borren** tus datos, y **re
 - **Dentro del juego:** Opciones → Borrar mis datos en línea. Borra el identificador anónimo de tu dispositivo, así que nadie puede volver a entrar como ese jugador. Al terminar, el juego te ofrece un correo ya escrito, con tu código de jugador y tu identificador completo, para pedirnos que borremos lo que quede en el servicio en línea.
 - **Sin el juego:** escribe a contacto@ringward.org (o entra en https://ringward.org/legal/borrar-datos) con tu identificador completo, que aparece en Opciones → Legal y en el correo del botón. Sin él no podemos encontrarte, porque no guardamos tu nombre ni tu correo. Si desinstalaste el juego y nunca copiaste el identificador, te lo explicamos.
 - Contestamos en un plazo de **15 días hábiles**.
-- Tus partidas y personajes locales no salen de tu dispositivo. Se borran desde el menú de partidas o al desinstalar el juego.
+- Tus partidas y personajes locales no salen de tu dispositivo. Se borran desde el menú de partidas. En Android también al desinstalar el juego.
 
 ## 22. Menores
 

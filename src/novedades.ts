@@ -239,7 +239,7 @@ export const NOVEDADES: Novedad[] = [
     puntos: {
       es: [
         'Vale cualquier pareja de espadas, aunque sean de metales distintos: cada golpe usa la suya.',
-        'Un combo de cuatro pasos: derecha, izquierda, las dos en aspa y un giro.',
+        'Las dos manos se turnan: un golpe con la derecha y otro con la izquierda.',
         'Sin escudo también te defiendes: cruza las dos hojas para parar los golpes.',
         'Cuatro habilidades nuevas: Corte en X, Vendaval de acero, Danza de filos y Ritmo doble.',
         'Tienen su propia experticia, que mejora cuanto más las usas.',
@@ -247,7 +247,7 @@ export const NOVEDADES: Novedad[] = [
       ],
       en: [
         'Any pair of swords will do, even of different metals: each blow uses its own blade.',
-        'A four-step combo: right, left, both crossed and a spin.',
+        'Your hands take turns: one blow with the right, one with the left.',
         'You can defend yourself without a shield: cross both blades to parry.',
         'Four new abilities: X Slash, Steel Gale, Blade Dance and Double Rhythm.',
         'They have their own expertise, which improves the more you use them.',

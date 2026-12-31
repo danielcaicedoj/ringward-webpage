@@ -100,6 +100,7 @@ const EMPEZAR: Articulo[] = [
         ['Normalmente, a la ciudad donde te dejó tu barco.', 'Usually, to the city where your ship left you.'],
         ['Si no elegiste ciudad al empezar, junto a la capital de tu reino.', 'If you did not choose a city at the start, near the capital of your kingdom.'],
         ['Si has elegido una base, a ella.', 'If you have chosen a base, there.'],
+        ['Si caes dentro de una mazmorra o una cripta, a su entrada.', 'If you fall inside a dungeon or a crypt, to its entrance.'],
         ['Si caes ante un jefe, a la puerta de su sala, para volver a intentarlo.', 'If you fall to a boss, to the door of its room, ready to try again.'],
         ['En la Isla del Faro, a la parada en la que estabas.', 'On Lighthouse Isle, to the stop you were at.'],
       ),
@@ -107,7 +108,6 @@ const EMPEZAR: Articulo[] = [
       p('Tu equipo y lo que llevas en la mochila se quedan contigo. Vuelves con la vida llena, y si tenías mucha hambre, con algo menos. Lo único que puedes perder son monedas de las que llevas encima, y solo según quién te venza:', 'Your gear and everything in your bag stay with you. You come back with full health, and if you were very hungry, a little less so. The only thing you can lose is some of the coins you are carrying, and only depending on who beats you:'),
       lista(
         ['Un **bandido** o un **ratero** se queda con una parte. Búscalo y véncelo para recuperarla.', 'A **bandit** or a **pickpocket** keeps a share. Find them and beat them to get it back.'],
-        ['Los **cazarrecompensas**, si tienes cuentas con la justicia, también se cobran la suya.', '**Bounty hunters** take theirs too, if you are in trouble with the law.'],
         ['Con cualquier otra caída no pierdes nada, y lo que guardas en un banco no lo toca nadie.', 'Any other fall costs you nothing, and nobody can touch what you keep in a bank.'],
       ),
       p('Si tu montura cae, no la pierdes: vuelve al cabo de un rato.', 'If your mount falls, you do not lose it: it comes back after a while.'),

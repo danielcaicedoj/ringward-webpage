@@ -25,6 +25,7 @@ import gemas from './imagenes/gemas-talladas.png';
 import cuba from './imagenes/cuba-de-vino.png';
 import vasijas from './imagenes/vasijas-rompibles.png';
 import tresMisiones from './imagenes/diario-tres-misiones.png';
+import piedras from './imagenes/piedras-escritas.png';
 import type { Idioma } from './textos';
 
 export interface Novedad {
@@ -37,6 +38,61 @@ export interface Novedad {
 }
 
 export const NOVEDADES: Novedad[] = [
+  {
+    id: 'mazmorras-y-objetos',
+    fecha: '2026-12-31',
+    titulo: { es: 'Mazmorras que no se quedan vacías', en: 'Dungeons that do not stay empty' },
+    resumen: {
+      es: 'Si dejas una mazmorra a medias, sus enemigos acabarán volviendo. Lo que sueltes por el suelo, en cambio, te espera.',
+      en: 'Leave a dungeon half done and its enemies will come back in time. What you drop on the ground, though, will wait for you.',
+    },
+    puntos: {
+      es: [
+        'Mientras el jefe siga en pie, los enemigos corrientes regresan a los dos días de juego de haberte ido. Los cofres que abriste siguen vacíos y las puertas, como las dejaste.',
+        'Con el jefe vencido, todo queda en calma hasta que la mazmorra se renueva, una semana después.',
+        'Lo que tiras y el botín que no recoges se guardan con la partida. Al aire libre aguantan un día de juego.',
+        'Dentro de una mazmorra o una cripta duran hasta que se renueva. Si vas a perder algo, el juego te avisa de los días que quedan.',
+        'Si caes dentro, vuelves a la entrada con tu equipo y tu mochila. Ante un jefe, a la puerta de su sala.',
+      ],
+      en: [
+        'As long as the boss is standing, ordinary enemies return two in-game days after you leave. Chests you opened stay empty, and doors stay as you left them.',
+        'Once the boss is beaten, all is quiet until the dungeon renews itself a week later.',
+        'Items you drop and loot you leave behind are now saved with your game. Out in the open they last one in-game day.',
+        'Inside a dungeon or a crypt they last until it renews itself. If you are about to lose something, the game tells you how many days are left.',
+        'If you fall inside, you return to the entrance with your gear and your bag. If it was a boss, to the door of its room.',
+      ],
+    },
+  },
+  {
+    id: 'escrituras-del-mundo',
+    fecha: '2026-12-31',
+    titulo: { es: 'Las lenguas del mundo ya se leen', en: 'The languages of the world, in writing' },
+    resumen: {
+      es: 'Los pueblos de Ringward escriben con sus propios signos, y ahora los encuentras en el mapa y tallados en piedra.',
+      en: 'The peoples of Ringward write with signs of their own, and you can now find them on the map and carved in stone.',
+    },
+    puntos: {
+      es: [
+        'Muchos lugares con nombre propio lo enseñan también en la escritura de su lengua: al llegar y en el mapa.',
+        'A la entrada de pueblos, fuertes, templos, ruinas y mazmorras puedes encontrar una piedra con el nombre tallado. De cerca, lo lees también en letras corrientes.',
+        'Cada lengua escribe a su manera: los enanos, con trazos rectos; en Manbar, de derecha a izquierda y con las letras unidas; en Lūnmián, con un carácter por sílaba.',
+        'El pueblo bestia no talla la piedra: pinta sus huellas en una piel tensada.',
+      ],
+      en: [
+        'Many places with a name of their own now show it in the script of their language too, both when you arrive and on the map.',
+        'At the entrance to towns, forts, temples, ruins and dungeons you may find a stone with the name carved on it. Up close, you can read it in ordinary letters as well.',
+        'Every language is written in its own way: dwarves use straight strokes; in Manbar, letters join up and run from right to left; in Lūnmián, each syllable is one character.',
+        'The beast people do not carve stone: they paint their tracks on a stretched hide.',
+      ],
+    },
+    imagen: {
+      archivo: piedras,
+      alt: {
+        es: 'Tres piedras con nombres tallados: una oscura con forma de yunque y trazos rectos, una clara con letras unidas y una estela roja y negra con tres caracteres en columna.',
+        en: 'Three stones with carved names: a dark one shaped like an anvil with straight strokes, a pale one with joined letters, and a red and black pillar with three characters in a column.',
+      },
+    },
+  },
   {
     id: 'lugares-con-nombre',
     fecha: '2026-12-31',

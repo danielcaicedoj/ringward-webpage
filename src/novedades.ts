@@ -24,6 +24,7 @@ import menas from './imagenes/menas-nuevas.png';
 import gemas from './imagenes/gemas-talladas.png';
 import cuba from './imagenes/cuba-de-vino.png';
 import vasijas from './imagenes/vasijas-rompibles.png';
+import tresMisiones from './imagenes/diario-tres-misiones.png';
 import type { Idioma } from './textos';
 
 export interface Novedad {
@@ -36,6 +37,38 @@ export interface Novedad {
 }
 
 export const NOVEDADES: Novedad[] = [
+  {
+    id: 'lugares-con-nombre',
+    fecha: '2026-12-31',
+    titulo: { es: 'Lugares con nombre y misiones con pistas', en: 'Named places and quests with clues' },
+    resumen: {
+      es: 'Ahora las zonas tienen nombre, y las misiones te dicen por dónde buscar en vez de llevarte al punto exacto.',
+      en: 'The lands now have names, and quests tell you where to look instead of leading you to the exact spot.',
+    },
+    puntos: {
+      es: [
+        'Al entrar en una zona, su nombre aparece en pantalla. En el mapa también lo tienen los ríos, los lagos y los montes más grandes.',
+        'Cuando hay que buscar a alguien, la misión da una pista con el lugar y un círculo en el mapa. Al llegar, el círculo se encoge; el último tramo lo buscas tú.',
+        'Puedes seguir hasta tres misiones a la vez, cada una de un color: el mismo en el mapa, el minimapa y la flecha.',
+        'En el Diario, «Ver en el mapa» te enseña adónde ir, aunque no estés siguiendo esa misión.',
+        'El Bestiario recuerda en qué zonas has visto a cada criatura. Toca una y el mapa te la señala.',
+      ],
+      en: [
+        'When you enter an area, its name appears on screen. On the map, the largest rivers, lakes and mountains have names too.',
+        'When there is someone to track down, the quest gives you a clue about the place and a circle on the map. Once you get there the circle shrinks, and the last stretch is up to you.',
+        'You can follow up to three quests at once, each in its own colour: the same one on the map, the minimap and the arrow.',
+        'In the Journal, "Show on map" points out where to go, even for a quest you are not following.',
+        'The Bestiary remembers the areas where you have seen each creature. Pick one and the map will point it out.',
+      ],
+    },
+    imagen: {
+      archivo: tresMisiones,
+      alt: {
+        es: 'El Diario con tres encargos de caza, cada uno con el título de un color: naranja, morado y azul. Debajo de cada uno, la pista del lugar y el botón «Ver en el mapa».',
+        en: 'The Journal, in Spanish, with three hunting jobs, each with its title in a different colour: orange, purple and blue. Below each one, a clue about the place and a button to show it on the map.',
+      },
+    },
+  },
   {
     id: 'contornos-y-nombres',
     fecha: '2026-12-27',

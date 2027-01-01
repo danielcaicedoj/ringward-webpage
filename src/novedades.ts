@@ -26,6 +26,10 @@ import cuba from './imagenes/cuba-de-vino.png';
 import vasijas from './imagenes/vasijas-rompibles.png';
 import tresMisiones from './imagenes/diario-tres-misiones.png';
 import piedras from './imagenes/piedras-escritas.png';
+import equipoCriatura from './imagenes/armaduras-de-criatura.png';
+import crias from './imagenes/crias-de-dragon.png';
+import ninos from './imagenes/ninos-de-los-pueblos.png';
+import lava from './imagenes/rio-de-lava.png';
 import type { Idioma } from './textos';
 
 export interface Novedad {
@@ -38,6 +42,132 @@ export interface Novedad {
 }
 
 export const NOVEDADES: Novedad[] = [
+  {
+    id: 'equipo-de-criatura',
+    fecha: '2026-12-31',
+    titulo: { es: 'Equipo hecho con lo que cazas', en: 'Gear made from what you hunt' },
+    resumen: {
+      es: 'Las criaturas más duras sueltan ahora materiales propios, y con ellos se fabrican armas, escudos, armaduras y pociones nuevas.',
+      en: 'The toughest creatures now drop materials of their own, used to craft new weapons, shields, armour and potions.',
+    },
+    puntos: {
+      es: [
+        'Escamas, garras, plumas y colmillos: cada material tiene su uso y quien lo compre.',
+        'Conjuntos de armadura de siete piezas. El de hidra te cura poco a poco cuando no peleas, el de leviatán te deja nadar sin que te frene y los de dragón protegen del elemento de su dragón.',
+        'No hace falta llevarlo completo: cada pieza aporta su parte del efecto.',
+        'Armas con carácter: el mandoble de brasa quema, la lanza de kraken tira del enemigo hacia ti y la de tormenta salta a otros cercanos.',
+        'Pociones nuevas, entre ellas las de sigilo, piel de piedra, planeo y resistencia al frío.',
+      ],
+      en: [
+        'Scales, claws, feathers and fangs: every material has a use, and someone willing to buy it.',
+        'Armour sets of seven pieces. Hydra slowly heals you out of combat, leviathan lets you swim without slowing you down, and each dragon set protects you from its dragon’s element.',
+        'You do not need the full set: each piece adds its share of the effect.',
+        'Weapons with character: the ember greatsword burns, the kraken spear pulls enemies towards you, and the storm spear jumps to others nearby.',
+        'New potions, including stealth, stone skin, gliding and protection from the cold.',
+      ],
+    },
+    imagen: {
+      archivo: equipoCriatura,
+      alt: {
+        es: 'Cinco personajes con armaduras de criatura: una verde azulada de hidra, una azul claro de dragón de escarcha, una roja de dragón carmesí, una dorada y una azul oscuro de leviatán.',
+        en: 'Five characters in creature armour: teal hydra, pale blue frost dragon, red crimson dragon, golden dragon and dark blue leviathan.',
+      },
+    },
+  },
+  {
+    id: 'crias-de-dragon',
+    fecha: '2026-12-31',
+    titulo: { es: 'Ocho crías de dragón', en: 'Eight dragon hatchlings' },
+    resumen: {
+      es: 'De los huevos que te llevas de un nido de dragón puede salir ahora una de ocho crías distintas, si les das calor.',
+      en: 'The eggs you take from a dragon nest can now hatch into one of eight different hatchlings, if you keep them warm.',
+    },
+    puntos: {
+      es: [
+        'Coloca el huevo en tu casa o en tu isla, junto a un brasero o una fogata encendidos.',
+        'A los tres días de juego, el cascarón se mueve y puedes ayudar a salir a la cría.',
+        'Si el fuego se apaga, el huevo no se estropea: espera a que vuelvas a encenderlo.',
+        'El brasero se fabrica en el yunque, arde cuatro días y se vuelve a encender con carbón.',
+        'La cría te sigue como mascota. ¿De qué color será? Hay que esperar para saberlo.',
+      ],
+      en: [
+        'Place the egg in your house or on your island, next to a lit brazier or campfire.',
+        'After three in-game days the shell starts to move, and you can help the hatchling out.',
+        'If the fire goes out the egg does not spoil: it waits until you light it again.',
+        'The brazier is made at the anvil, burns for four days and is relit with coal.',
+        'The hatchling follows you as a pet. What colour will it be? You will have to wait and see.',
+      ],
+    },
+    imagen: {
+      archivo: crias,
+      alt: {
+        es: 'Las ocho crías de dragón de perfil: roja, violeta, verde, azul hielo, azul oscuro con un rayo amarillo, dorada, de bronce y blanca con manchas de colores.',
+        en: 'The eight dragon hatchlings in profile: red, violet, green, ice blue, dark blue with a yellow bolt, golden, bronze, and white with coloured patches.',
+      },
+    },
+  },
+  {
+    id: 'ninos-en-los-pueblos',
+    fecha: '2026-12-31',
+    titulo: { es: 'Niños en los pueblos y dos historias que continúan', en: 'Children in the towns, and two stories that go on' },
+    resumen: {
+      es: 'Las plazas tienen más vida, y en la capital de Velmora hay quien recuerda lo que hiciste.',
+      en: 'Town squares are livelier, and in the capital of Velmora someone remembers what you did.',
+    },
+    puntos: {
+      es: [
+        'Los niños juegan en la plaza, se persiguen y se acercan a mirar a los aventureros. Al anochecer vuelven a casa.',
+        'Los hijos de los vecinos crecen: a los pocos días los verás correr con los demás.',
+        'Nadie puede hacerles daño.',
+        'Dos misiones secundarias nuevas continúan encargos anteriores, y lo que decidiste entonces cuenta.',
+      ],
+      en: [
+        'Children play in the square, chase each other and come over to look at adventurers. At nightfall they go home.',
+        'Your neighbours’ babies grow up: within a few days you will see them running around with the rest.',
+        'No one can hurt them.',
+        'Two new side quests pick up where earlier jobs left off, and what you decided back then matters.',
+      ],
+    },
+    imagen: {
+      archivo: ninos,
+      alt: {
+        es: 'Ocho niños de distintos pueblos: humanos, una elfa, un enano, un niño lagarto, una niña gato, un niño zorro y un orco, con ropa de colores.',
+        en: 'Eight children of different peoples: humans, an elf, a dwarf, a lizard boy, a cat girl, a fox boy and an orc, in colourful clothes.',
+      },
+    },
+  },
+  {
+    id: 'santuarios-lava-y-pergaminos',
+    fecha: '2026-12-31',
+    titulo: { es: 'Santuarios con sorpresas, ríos de lava y viajes con precio', en: 'Shrines with surprises, rivers of lava and travel at a price' },
+    resumen: {
+      es: 'Explorar trae más imprevistos, y volver al pueblo con la mochila llena ya no sale gratis.',
+      en: 'Exploring holds more surprises, and heading back to town with a full bag is no longer free.',
+    },
+    puntos: {
+      es: [
+        'En un santuario puedes encontrarte con un peregrino perdido, un reto más largo con mejor premio o un saqueador que va a por la gema del altar.',
+        'En las tierras calcinadas, los ríos son ahora de lava. Los caminos los cruzan por puentes de tablas.',
+        'El pergamino de retorno cobra según lo que lleves y lo lejos que vayas. La materia prima es lo más caro; lo que llevas puesto no paga.',
+        'Tarda cinco segundos: si te mueves o te golpean, el viaje se corta.',
+        'No sirve en plena pelea ni dentro de una mazmorra, y tampoco deja llevar objetos robados, crías, huevos de dragón ni paquetes de un encargo.',
+      ],
+      en: [
+        'In a shrine you may meet a lost pilgrim, face a longer trial with a better reward, or find a looter going for the gem on the altar.',
+        'In the scorched lands, the rivers now run with lava. Roads cross them on plank bridges.',
+        'The return scroll now charges for what you carry and how far you go. Raw materials cost the most; what you are wearing is free.',
+        'It takes five seconds: if you move or get hit, the trip is cut short.',
+        'It does not work in the middle of a fight or inside a dungeon, and it will not carry stolen goods, baby animals, dragon eggs or parcels from a job.',
+      ],
+    },
+    imagen: {
+      archivo: lava,
+      alt: {
+        es: 'Un personaje junto a un ancho río de lava que baja en escalones entre rocas negras.',
+        en: 'A character beside a wide river of lava flowing down in steps between black rocks.',
+      },
+    },
+  },
   {
     id: 'mazmorras-y-objetos',
     fecha: '2026-12-31',

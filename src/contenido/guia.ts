@@ -152,7 +152,7 @@ const HACER: Articulo[] = [
       tabla(['Plantas corrientes', 'Common plants'], [['Planta', 'Plant'], ['Dónde crece', 'Where it grows']], G.plantas.map(([n, d]) => [dos(n as string[]), juntos(d as string[][])])),
       img(plantas, 'Los iconos en pixel art de las 61 plantas medicinales.', 'The pixel art icons of the 61 medicinal plants.'),
       h('Desollar', 'Skinning'),
-      p('Después de cazar, vuelve sobre la presa y pulsa {E}: sacarás carne, piel y a veces hueso. La carne se asa, la piel va al banco de curtidor y el hueso le gusta a más de una criatura.', 'After a hunt, go back to your prey and press {E}: you will get meat, hide and sometimes bone. Meat gets roasted, hide goes to the tanner\'s bench, and more than one creature is fond of bones.'),
+      p('Después de cazar, vuelve sobre la presa y pulsa {E}: sacarás carne, piel y a veces hueso. La carne se asa, la piel va al banco de curtidor y el hueso le gusta a más de una criatura. Las presas de nivel 21 o más dan además carne selecta, y desde el 41, suprema.', 'After a hunt, go back to your prey and press {E}: you will get meat, hide and sometimes bone. Meat gets roasted, hide goes to the tanner\'s bench, and more than one creature is fond of bones. Prey of level 21 and above also give choice meat, and from level 41, supreme meat.'),
       img(desollar, 'Un personaje junto a un ciervo recién cazado, tumbado en la hierba.', 'A character beside a freshly hunted deer lying on the grass.'),
       h('Y rompe cosas', 'And break things'),
       p('Las vasijas y los barriles de ruinas y criptas se rompen de un golpe, y a veces guardan algo.', 'The jars and barrels in ruins and crypts break with one hit, and sometimes there is something inside.'),

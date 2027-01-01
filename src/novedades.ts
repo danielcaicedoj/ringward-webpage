@@ -43,6 +43,31 @@ export interface Novedad {
 
 export const NOVEDADES: Novedad[] = [
   {
+    id: 'mejor-carne-y-arreglos',
+    fecha: '2027-01-01',
+    titulo: { es: 'Mejor carne y varios arreglos', en: 'Better meat and a round of fixes' },
+    resumen: {
+      es: 'Las presas de más nivel dan ahora mejor carne, repartir tus puntos es más rápido y hemos corregido varias cosas que molestaban al jugar.',
+      en: 'Higher-level prey now give better meat, spending your points is quicker, and we have fixed several things that got in the way.',
+    },
+    puntos: {
+      es: [
+        'Dos carnes nuevas además de la de siempre: selecta, en presas de nivel 21 a 40, y suprema, desde el 41. Las dos se pueden asar.',
+        'Una ventana para repartir varios puntos a la vez.',
+        'Los enemigos que te persiguen ya suben las escaleras a su paso, sin quedarse casi parados.',
+        'Jugando con amigos, los invitados también pueden poner un huevo de dragón. Cada cual abre el suyo.',
+        'Menos parones pequeños al usar habilidades y al terminar una pelea contra un jefe.',
+      ],
+      en: [
+        'Two new meats on top of the usual one: choice, from prey of level 21 to 40, and supreme, from level 41. Both can be roasted.',
+        'A window to spend several points at once.',
+        'Enemies chasing you now climb stairs at their normal pace instead of slowing to a crawl.',
+        'When playing with friends, guests can now place a dragon egg too. Each player hatches their own.',
+        'Fewer small stutters when using abilities and when a boss fight ends.',
+      ],
+    },
+  },
+  {
     id: 'equipo-de-criatura',
     fecha: '2026-12-31',
     titulo: { es: 'Equipo hecho con lo que cazas', en: 'Gear made from what you hunt' },
